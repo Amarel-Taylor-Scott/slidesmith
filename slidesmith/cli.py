@@ -4,16 +4,20 @@
   slidesmith packs                           list bundled content packs
   slidesmith generate --pack ai_tips         seeded deck → HTML (+spec.json)
   slidesmith generate --content deck.json --theme neon --seed 7
+  slidesmith from-images --images shots/     photo folder → Ken Burns recap deck
   slidesmith render --spec out/x.spec.json   re-render a saved spec
   slidesmith record out/deck.html            deck → MP4 (needs playwright)
   slidesmith batch --pack ai_tips --count 5  five unique decks (+--record)
   slidesmith demo                            one deck per theme
+  slidesmith gallery --dir out               browsable index of a deck folder
 """
 
 from __future__ import annotations
 
 import argparse
+import glob as globmod
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -68,6 +72,79 @@ def _generate_one(args, seed=None, theme=None, quiet=False):
 def cmd_generate(args):
     out, spec = _generate_one(args, seed=_parse_seed(args.seed), theme=_theme_arg(args.theme))
     print(f"  view:   open in a browser (tap to play)")
+    print(f"  record: slidesmith record {out['html']}")
+
+
+IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"}
+
+
+_CAPTION_NOISE = re.compile(
+    r"^(gemini|chatgpt|dalle|midjourney|scripted|branded|cta|chrome|goal|runtime|"
+    r"acct\d*|profile\d*|img|image|photo|render|\d+|[0-9a-f]{8,}|\d{8}t?\d*z?)$", re.I)
+
+
+def _auto_caption(path: Path) -> str:
+    """Filename stem → readable caption: drop provider/timestamp/hash noise, prettify."""
+    words = []
+    for tok in re.split(r"[_\-.]+", path.stem):
+        if not tok or _CAPTION_NOISE.fullmatch(tok):
+            continue
+        words.append(tok)
+    text = " ".join(words) or path.stem
+    text = text[0].upper() + text[1:]
+    return text[:70]
+
+
+def cmd_from_images(args):
+    paths: list[Path] = []
+    for pat in args.images:
+        p = Path(pat)
+        if p.is_dir():
+            paths += [f for f in sorted(p.iterdir()) if f.suffix.lower() in IMAGE_EXTS]
+        else:
+            paths += [Path(x) for x in globmod.glob(pat)]
+    paths = [p for p in dict.fromkeys(paths) if p.exists() and p.suffix.lower() in IMAGE_EXTS]
+    if not paths:
+        sys.exit(f"no images found in {args.images}")
+    paths.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+    paths = paths[: args.items]
+
+    caps: dict[str, str] = {}
+    if args.captions not in ("auto", "none"):
+        caps = json.loads(Path(args.captions).read_text(encoding="utf-8"))
+
+    def caption_for(p: Path):
+        if args.captions == "none":
+            return None
+        if caps:
+            return caps.get(p.name) or caps.get(str(p))
+        return _auto_caption(p)
+
+    title = args.title or "Latest renders"
+    slides: list[dict] = [{"kind": "title", "text": title,
+                           **({"kicker": args.kicker} if args.kicker else {})}]
+    for p in paths:
+        s = {"kind": "image", "src": str(p.resolve())}
+        c = caption_for(p)
+        if c:
+            s["caption"] = c
+        if args.image_dur:
+            s["dur"] = args.image_dur
+        slides.append(s)
+    slides.append({"kind": "outro", "cta": args.cta})
+    deck = {"title": title, "slides": slides, "_base_dir": "."}
+    if args.brand:
+        deck["brand"] = args.brand
+
+    seed = _parse_seed(args.seed)
+    seed = new_seed() if seed is None else seed
+    spec = build_spec(deck, seed=seed, theme=_theme_arg(args.theme),
+                      music=not args.no_music, brand=args.brand)
+    name = args.name or f"recap-{spec['theme']}-{seed}"
+    out = write_deck(spec, args.out, name, base_dir=".")
+    print(f"✓ {out['html']}")
+    print(f"  theme={spec['theme']} seed={seed} images={len(paths)} duration={spec['duration']:.1f}s"
+          + (f" brand={spec['brand']}" if spec.get("brand") else ""))
     print(f"  record: slidesmith record {out['html']}")
 
 
@@ -210,6 +287,23 @@ def main(argv=None):
     common(g)
     g.add_argument("--seed", default="auto", help="'auto' or an integer (hex ok)")
     g.set_defaults(fn=cmd_generate)
+
+    fi = sub.add_parser("from-images", help="image folder/globs → Ken Burns recap deck")
+    fi.add_argument("--images", nargs="+", required=True, help="dirs, files or globs")
+    fi.add_argument("--items", type=int, default=6, help="max images (newest first)")
+    fi.add_argument("--captions", default="auto",
+                    help="'auto' (from filenames) | 'none' | captions.json ({filename: caption})")
+    fi.add_argument("--title")
+    fi.add_argument("--kicker")
+    fi.add_argument("--cta", default="follow for more")
+    fi.add_argument("--image-dur", type=float, default=None, help="seconds per image slide")
+    fi.add_argument("--theme", default="auto")
+    fi.add_argument("--seed", default="auto")
+    fi.add_argument("--brand")
+    fi.add_argument("--no-music", action="store_true")
+    fi.add_argument("--out", default="out")
+    fi.add_argument("--name")
+    fi.set_defaults(fn=cmd_from_images)
 
     r = sub.add_parser("render", help="re-render a saved .spec.json")
     r.add_argument("--spec", required=True)

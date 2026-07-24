@@ -67,6 +67,17 @@ self-contained) and get a seeded Ken Burns move. `brand` draws a small in-media
 wordmark on every slide and renders LARGE on the outro — nothing relies on
 captions.
 
+**From a folder of photos** — carousel-style recap decks without writing JSON:
+
+```bash
+python3 -m slidesmith from-images --images renders/ --title "This week's work" \
+    --brand MyBrand --captions auto        # or --captions captions.json / none
+```
+
+Newest images first (`--items` caps the count), each on a seeded Ken Burns
+move; captions come from filenames (provider/timestamp noise stripped), a
+`{filename: caption}` JSON, or nowhere.
+
 **Emphasis**: wrap key words in asterisks — `"Roles load *context you didn't
 have to type*."` — and they render in the accent color across titles, headings,
 body copy, quotes, list items and captions. Punctuation can sit on either side
