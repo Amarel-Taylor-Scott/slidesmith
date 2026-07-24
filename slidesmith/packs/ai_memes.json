@@ -1,0 +1,28 @@
+{
+  "name": "ai_memes",
+  "topic": "AI & tech humor (original)",
+  "hooks": [
+    {"kind": "title", "text": "AI memes that are *too real*", "kicker": "tech humor"},
+    {"kind": "title", "text": "POV: you work with AI", "kicker": "relatable"},
+    {"kind": "title", "text": "The AI experience, in five slides", "kicker": "no notes"}
+  ],
+  "items": [
+    {"kind": "meme", "top": "AI in movies:", "bottom": "sentient robot uprising"},
+    {"kind": "meme", "top": "AI in my app:", "bottom": "\"as an AI language model...\""},
+    {"kind": "meme", "top": "me: writes a 3-word prompt", "bottom": "also me: why is the output so generic"},
+    {"kind": "meme", "top": "nobody:", "bottom": "AI: would you like that as a table?"},
+    {"kind": "meme", "top": "my code: finally works", "bottom": "me: never touching it again"},
+    {"kind": "meme", "top": "day 1 of the AI startup:", "bottom": "\"we're basically OpenAI\""},
+    {"kind": "list", "heading": "The five stages of prompt grief",
+     "items": ["Denial — *the model* misread me", "Anger — CAPS LOCK PROMPTING", "Bargaining — offering it a tip", "Depression — reading the docs", "Acceptance — writing an actual spec"]},
+    {"kind": "text", "heading": "The prompt engineering paradox",
+     "body": "Spent 45 minutes crafting the perfect prompt to save 5 minutes of work. *Absolutely worth it.*"}
+  ],
+  "stats": [
+    {"kind": "stat", "value": 47, "label": "tabs open to write one function. Personal record."}
+  ],
+  "outros": [
+    {"kind": "outro", "text": "tag a prompt engineer", "cta": "follow for daily tech humor"},
+    {"kind": "outro", "cta": "send this to your AI friend"}
+  ]
+}

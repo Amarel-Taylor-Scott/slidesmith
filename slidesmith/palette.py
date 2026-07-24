@@ -182,6 +182,51 @@ def mono_light(rng: Rng, opts: dict) -> dict:
     )
 
 
+def pop_bold(rng: Rng, opts: dict) -> dict:
+    """Comic-book cream with loud flat primaries and heavy ink (comic)."""
+    h = rng.uniform(42, 54)
+    bg = hsl_hex(h, rng.uniform(0.45, 0.75), rng.uniform(0.88, 0.93))
+    bg2 = hsl_hex(h - rng.uniform(4, 12), rng.uniform(0.5, 0.8), rng.uniform(0.80, 0.86))
+    a_h = rng.choice([rng.uniform(0, 12), rng.uniform(215, 235), rng.uniform(325, 345), rng.uniform(150, 168)])
+    return _finish(
+        bg, bg2,
+        (h, 0.30, 0.10),
+        (a_h, rng.uniform(0.80, 0.98), rng.uniform(0.44, 0.54)),
+        (a_h + rng.uniform(150, 200), rng.uniform(0.70, 0.92), rng.uniform(0.40, 0.52)),
+        "light",
+    )
+
+
+def studio_dark(rng: Rng, opts: dict) -> dict:
+    """News-desk navy with a breaking-red or gold accent (broadcast)."""
+    h = rng.uniform(214, 236)
+    bg = hsl_hex(h, rng.uniform(0.50, 0.70), rng.uniform(0.08, 0.12))
+    bg2 = hsl_hex(h - rng.uniform(2, 14), rng.uniform(0.55, 0.75), rng.uniform(0.15, 0.20))
+    a_h = rng.choice([rng.uniform(350, 360), rng.uniform(0, 6), rng.uniform(38, 48)])
+    return _finish(
+        bg, bg2,
+        (h, 0.22, 0.93),
+        (a_h, rng.uniform(0.80, 0.95), rng.uniform(0.52, 0.60)),
+        (rng.uniform(198, 214), rng.uniform(0.75, 0.95), rng.uniform(0.56, 0.66)),
+        "dark",
+    )
+
+
+def notebook_light(rng: Rng, opts: dict) -> dict:
+    """Ruled-paper white, graphite ink, one marker color (scribble)."""
+    h = rng.uniform(38, 220)
+    bg = hsl_hex(h, rng.uniform(0.03, 0.10), rng.uniform(0.93, 0.96))
+    bg2 = hsl_hex(h, rng.uniform(0.05, 0.12), rng.uniform(0.87, 0.90))
+    a_h = rng.choice([rng.uniform(4, 20), rng.uniform(210, 235), rng.uniform(262, 288), rng.uniform(140, 162)])
+    return _finish(
+        bg, bg2,
+        (222, 0.14, 0.16),
+        (a_h, rng.uniform(0.65, 0.90), rng.uniform(0.42, 0.52)),
+        (rng.uniform(200, 220), rng.uniform(0.45, 0.70), rng.uniform(0.55, 0.68)),
+        "light",
+    )
+
+
 RECIPES = {
     "jewel_dark": jewel_dark,
     "paper_light": paper_light,
@@ -189,6 +234,9 @@ RECIPES = {
     "primary_light": primary_light,
     "phosphor_dark": phosphor_dark,
     "mono_light": mono_light,
+    "pop_bold": pop_bold,
+    "studio_dark": studio_dark,
+    "notebook_light": notebook_light,
 }
 
 

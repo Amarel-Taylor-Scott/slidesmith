@@ -51,6 +51,12 @@ def slide_duration(slide: dict) -> float:
         return 4.2 + 0.15 * word_count(slide.get("caption", ""))
     if kind == "chart":
         return max(4.6, min(7.5, 5.4 + 0.14 * word_count(slide.get("label", ""))))
+    if kind == "meme":
+        words = word_count(slide.get("top", "")) + word_count(slide.get("bottom", ""))
+        return max(2.8, min(5.0, 2.6 + words * 0.16))
+    if kind == "headline":
+        words = word_count(slide.get("text", ""))
+        return max(3.2, min(6.0, 2.8 + words * 0.20))
     if kind == "outro":
         return 3.6
     return 4.0
@@ -126,7 +132,10 @@ def build_spec(deck: dict, seed: int | None = None, theme: str | None = None,
 
     duration = round(sum(s["dur"] for s in slides), 3)
 
+    ticker = deck.get("ticker") or [s["text"] for s in slides if s["kind"] == "headline"]
+
     return {
+        "ticker": [str(t) for t in ticker][:12] if ticker else [],
         "slidesmith": __version__,
         "seed": seed,
         "theme": theme_name,

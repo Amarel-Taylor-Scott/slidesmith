@@ -526,6 +526,67 @@ function buildSlideLayout(s, idx) {
     }
   }
 
+  else if (s.kind === 'meme') {
+    if (s.src) deco.push({ type: 'memeimg', idx });
+    const mk = (raw, isTop) => {
+      const plain = parseEm(raw).plain.toUpperCase();
+      const fit = fitBlock(x2, plain, {
+        maxW: maxW * 0.98, maxH: H * 0.19, maxPx: BASE * 0.088, minPx: 16,
+        font: (px) => fontStr('display', px), lh: 1.1, tracking: 0.01,
+      });
+      const y = s.src
+        ? (isTop ? m.top + BASE * 0.005 : H - m.bot - fit.h + BASE * 0.01)
+        : (isTop ? H * 0.42 - fit.h - BASE * 0.03 : H * 0.50 + BASE * 0.03);
+      blocks.push(block({
+        reveal: 'meme', role: 'display', color: '#ffffff', px: fit.px, lh: fit.lh, h: fit.h,
+        tokens: toTokens(fit, W / 2, y, 'center'),
+        linesText: fit.lines.map(L => L.words.map(w => w.t).join(' ')),
+        lineWidths: fit.lines.map(L => L.width),
+        y0: y, align: 'center', delay: isTop ? 0.12 : 0.38, tracking: 0.01,
+      }));
+    };
+    if (s.top) mk(s.top, true);
+    if (s.bottom) mk(s.bottom, false);
+  }
+
+  else if (s.kind === 'headline') {
+    const upper = F.title_case === 'upper';
+    const tag = s.tag !== undefined ? String(s.tag).toUpperCase() : null;
+    const pe = parseEm(s.text);
+    const hFit = fitBlock(x2, upperIf(pe.plain), {
+      maxW: maxW * 0.94, maxH: H * 0.30, maxPx: BASE * (upper ? 0.065 : 0.076),
+      font: (px) => fontStr('display', px), lh: 1.16, tracking: upper ? 0.015 : 0,
+    });
+    const sPx = clamp(BASE * 0.026, 12, 28);
+    const chipH = tag ? sPx * 1.8 : 0;
+    const srcH = s.source ? sPx * 2.2 : 0;
+    const total = chipH + (tag ? BASE * 0.028 : 0) + hFit.h + srcH;
+    let y = H * 0.44 - total / 2;
+    if (tag) {
+      deco.push({ type: 'tagchip', text: tag, x: m.x, y, px: sPx, delay: 0.05 });
+      y += chipH + BASE * 0.028;
+    }
+    deco.push({ type: 'vbar', x: m.x - BASE * 0.022, y, h: hFit.h, delay: 0.1 });
+    blocks.push(block({
+      reveal: revealOf === 'type' ? 'type' : 'line', role: 'display', color: P.ink,
+      px: hFit.px, lh: hFit.lh,
+      tokens: toTokens(hFit, m.x, y, 'left', pe.em),
+      linesText: hFit.lines.map(L => L.words.map(w => w.t).join(' ')),
+      lineWidths: hFit.lines.map(L => L.width),
+      y0: y, x: m.x, align: 'left', delay: 0.18, glow: SPEC.bg.style === 'neon',
+      tracking: upper ? 0.015 : 0,
+    }));
+    if (s.source) {
+      const st = '— ' + s.source;
+      x2.letterSpacing = (sPx * 0.12) + 'px'; x2.font = fontStr('body', sPx, { w: 500 });
+      blocks.push(block({
+        reveal: 'tracking', role: 'body', color: P.dim, px: sPx, lh: 1.2,
+        linesText: [st], lineWidths: [x2.measureText(st).width],
+        y0: y + hFit.h + sPx * 0.9, x: m.x, align: 'left', tracking: 0.12, weight: 500, delay: 0.6,
+      }));
+    }
+  }
+
   else if (s.kind === 'outro') {
     const main = parseEm(s.text || BRAND || 'thanks for watching').plain;
     const fit = fitBlock(x2, upperIf(main), {
@@ -654,6 +715,25 @@ function drawBlock(x2, b, tL) {
     return;
   }
 
+  if (b.reveal === 'meme') {
+    const p = clamp(base / 0.4);
+    if (p <= 0) { x2.restore(); return; }
+    const sc = 0.65 + 0.35 * eBack(p);
+    const cy = b.y0 + (b.h || b.px) / 2;
+    x2.translate(W / 2, cy); x2.scale(sc, sc); x2.translate(-W / 2, -cy);
+    x2.globalAlpha = clamp(p * 2.2);
+    x2.letterSpacing = ((b.tracking || 0) * b.px) + 'px';
+    x2.font = fontStr('display', b.px);
+    x2.lineJoin = 'round'; x2.miterLimit = 2;
+    x2.lineWidth = Math.max(3, b.px * 0.11);
+    x2.strokeStyle = 'rgba(0,0,0,0.92)';
+    for (const tok of (b.tokens || [])) x2.strokeText(tok.t, tok.x, tok.y);
+    x2.fillStyle = '#ffffff';
+    for (const tok of (b.tokens || [])) x2.fillText(tok.t, tok.x, tok.y);
+    x2.restore();
+    return;
+  }
+
   /* word / line / item reveals share token drawing */
   x2.letterSpacing = ((b.tracking || 0) * b.px) + 'px';
   x2.font = fontOf();
@@ -694,6 +774,24 @@ function drawDeco(x2, d, tL, idx) {
     x2.fillText('“', d.x - d.px * 0.5, d.y);
   } else if (d.type === 'chart') {
     drawChart(x2, d, tL, base, e);
+  } else if (d.type === 'tagchip') {
+    const sc = 0.7 + 0.3 * eBack(clamp(base / 0.45));
+    x2.globalAlpha = e;
+    x2.letterSpacing = (d.px * 0.22) + 'px';
+    x2.font = fontStr('body', d.px, { w: 600 });
+    const tw = x2.measureText(d.text).width;
+    const chipW = tw + d.px * 1.6, chipH = d.px * 1.8;
+    x2.translate(d.x + chipW / 2, d.y + chipH / 2); x2.scale(sc, sc);
+    x2.translate(-(d.x + chipW / 2), -(d.y + chipH / 2));
+    rrectPath(x2, d.x, d.y, chipW, chipH, chipH * 0.24);
+    x2.fillStyle = P.accent;
+    x2.fill();
+    x2.fillStyle = P.mode === 'light' ? '#ffffff' : P.bg;
+    x2.fillText(d.text, d.x + d.px * 0.8, d.y + chipH * 0.68);
+  } else if (d.type === 'vbar') {
+    x2.globalAlpha = e;
+    x2.fillStyle = P.accent;
+    x2.fillRect(d.x, d.y + d.h * (1 - e) / 2, Math.max(3, BASE * 0.006), d.h * e);
   } else if (d.type === 'badge') {
     const style = SPEC.bg.style;
     x2.globalAlpha = e;
@@ -880,14 +978,33 @@ function drawKenburns(x2, d, s, tL) {
   }
 }
 
+function drawMemeImg(x2, d, tL) {
+  const img = IMGS[d.idx];
+  const settle = 1 + 0.05 * (1 - eQuint(clamp(tL / 0.8)));
+  if (img && img.ok && img.el) {
+    const iw = img.el.naturalWidth, ih = img.el.naturalHeight;
+    const z = Math.max(W / iw, H / ih) * settle;
+    x2.drawImage(img.el, W / 2 - iw * z / 2, H / 2 - ih * z / 2, iw * z, ih * z);
+  } else {
+    const g = x2.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, P.bg2); g.addColorStop(1, P.bg);
+    x2.fillStyle = g; x2.fillRect(W * 0.05, H * 0.16, W * 0.9, H * 0.62);
+    x2.strokeStyle = rgba(P.accent, 0.5); x2.lineWidth = 2;
+    x2.strokeRect(W * 0.05, H * 0.16, W * 0.9, H * 0.62);
+  }
+}
+
 function renderSlideLayer(L, i, tL) {
   const s = SLIDES[i], lay = LAYOUTS[i];
   const x2 = L.x;
   x2.save();
   x2.setTransform(DPR, 0, 0, DPR, 0, 0);
   x2.clearRect(0, 0, W, H);
-  for (const d of lay.deco) if (d.type === 'kenburns') drawKenburns(x2, d, s, tL);
-  for (const d of lay.deco) if (d.type !== 'kenburns') drawDeco(x2, d, tL, i);
+  for (const d of lay.deco) {
+    if (d.type === 'kenburns') drawKenburns(x2, d, s, tL);
+    else if (d.type === 'memeimg') drawMemeImg(x2, d, tL);
+  }
+  for (const d of lay.deco) if (d.type !== 'kenburns' && d.type !== 'memeimg') drawDeco(x2, d, tL, i);
   for (const b of lay.blocks) drawBlock(x2, b, tL);
   x2.restore();
 }
@@ -936,6 +1053,37 @@ function initBg() {
     for (let i = 0; i < n; i++) {
       st.marks.push({ x: r.f(), y: r.f(), s: r.u(0.008, 0.016) });
     }
+  } else if (BG.style === 'comic') {
+    const n = BG.bursts || 2;
+    st.bursts = [];
+    for (let i = 0; i < n; i++) {
+      st.bursts.push({
+        x: r.pick([r.u(-0.04, 0.16), r.u(0.84, 1.04)]),
+        y: r.u(0.05, 0.95), s: r.u(0.18, 0.34),
+        color: r.pick([P.accent, P.accent2]),
+        spikes: r.i(9, 13), rot: r.u(0, TAU), spin: r.u(-0.12, 0.12),
+      });
+    }
+    st.dotPat = document.createElement('canvas');
+    st.dotPat.width = st.dotPat.height = 26;
+    const dp = st.dotPat.getContext('2d');
+    dp.fillStyle = 'rgba(0,0,0,0.10)';
+    dp.beginPath(); dp.arc(7, 7, 2.6, 0, TAU); dp.fill();
+    dp.beginPath(); dp.arc(20, 20, 2.6, 0, TAU); dp.fill();
+  } else if (BG.style === 'broadcast') {
+    st.sweepSpeed = (BG.sweep || 0.6);
+    st.tickerText = (SPEC.ticker && SPEC.ticker.length ? SPEC.ticker : [SPEC.title]).join('   •   ') + '   •   ';
+  } else if (BG.style === 'scribble') {
+    const n = BG.doodles || 8;
+    st.doodles = [];
+    for (let i = 0; i < n; i++) {
+      st.doodles.push({
+        kind: r.pick(['star', 'spiral', 'arrow', 'ring', 'zig']),
+        x: r.pick([r.u(0.03, 0.2), r.u(0.8, 0.97)]),
+        y: r.u(0.05, 0.95), s: r.u(0.02, 0.05),
+        rot: r.u(0, TAU), ph: r.u(0, TAU),
+      });
+    }
   } else if (BG.style === 'constellation') {
     const n = BG.stars || 140;
     st.stars = [];
@@ -980,7 +1128,7 @@ function drawBg(t, idx, idxT) {
   ctx.save();
   const style = BG.style;
 
-  if (style === 'paper' || style === 'bauhaus' || style === 'mono') {
+  if (style === 'paper' || style === 'bauhaus' || style === 'mono' || style === 'comic' || style === 'scribble') {
     ctx.fillStyle = P.bg; ctx.fillRect(0, 0, W, H);
     const g = ctx.createRadialGradient(W / 2, H * 0.4, 0, W / 2, H * 0.4, Math.max(W, H) * 0.8);
     g.addColorStop(0, rgba(P.bg2, 0)); g.addColorStop(1, rgba(P.bg2, 0.55));
@@ -1062,6 +1210,113 @@ function drawBg(t, idx, idxT) {
       ctx.letterSpacing = '3px';
       ctx.fillStyle = rgba(P.ink, 0.55);
       ctx.fillText(counter, BASE * 0.05, BASE * 0.055);
+    }
+  }
+
+  else if (style === 'comic') {
+    for (const b of bgState.bursts) {
+      ctx.save();
+      ctx.translate(W * b.x, H * b.y);
+      ctx.rotate(b.rot + t * b.spin);
+      ctx.globalAlpha = 0.30;
+      ctx.fillStyle = b.color;
+      ctx.beginPath();
+      const R1 = BASE * b.s, R0 = R1 * 0.44;
+      for (let k = 0; k < b.spikes * 2; k++) {
+        const rr = k % 2 === 0 ? R1 : R0;
+        const a = k / (b.spikes * 2) * TAU;
+        ctx[k === 0 ? 'moveTo' : 'lineTo'](Math.cos(a) * rr, Math.sin(a) * rr);
+      }
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    ctx.save();
+    ctx.globalAlpha = 0.55;
+    ctx.translate(Math.sin(t * 0.3) * 4, Math.cos(t * 0.22) * 4);
+    ctx.fillStyle = ctx.createPattern(bgState.dotPat, 'repeat');
+    ctx.fillRect(-30, -30, W + 60, H + 60);
+    ctx.restore();
+    const inset = margins().x * 0.4;
+    ctx.strokeStyle = P.ink; ctx.lineWidth = Math.max(3, BASE * 0.007);
+    ctx.strokeRect(inset, inset, W - inset * 2, H - inset * 2);
+  }
+
+  else if (style === 'broadcast') {
+    const sweepX = ((t * bgState.sweepSpeed * 0.14) % 1.6 - 0.3) * W;
+    const sg = ctx.createLinearGradient(sweepX, 0, sweepX + W * 0.5, H);
+    sg.addColorStop(0, 'rgba(255,255,255,0)');
+    sg.addColorStop(0.5, 'rgba(255,255,255,0.045)');
+    sg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = P.accent;
+    ctx.fillRect(0, 0, W, Math.max(4, BASE * 0.008));
+    const barH = clamp(BASE * 0.052, 38, 64);
+    const by = H - barH;
+    ctx.fillStyle = mixHex(P.bg2, '#000000', 0.25);
+    ctx.fillRect(0, by, W, barH);
+    ctx.fillStyle = P.accent;
+    ctx.fillRect(0, by - Math.max(2, BASE * 0.003), W, Math.max(2, BASE * 0.003));
+    const chipTxt = 'DIGEST';
+    const chPx = barH * 0.36;
+    ctx.font = fontStr('body', chPx, { w: 700 });
+    ctx.letterSpacing = (chPx * 0.18) + 'px';
+    const chipW = ctx.measureText(chipTxt).width + chPx * 1.6;
+    ctx.fillStyle = P.accent;
+    ctx.fillRect(0, by, chipW, barH);
+    ctx.fillStyle = P.mode === 'light' ? '#ffffff' : P.bg;
+    ctx.fillText(chipTxt, chPx * 0.8, by + barH * 0.64);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(chipW + 8, by, W - chipW - 8, barH); ctx.clip();
+    const tPx = barH * 0.38;
+    ctx.font = fontStr('body', tPx, { w: 500 });
+    ctx.letterSpacing = (tPx * 0.06) + 'px';
+    const tw = Math.max(1, ctx.measureText(bgState.tickerText).width);
+    const speed = BASE * 0.085;
+    let x = chipW + 24 - ((t * speed) % tw);
+    ctx.fillStyle = rgba(P.ink, 0.85);
+    for (; x < W; x += tw) ctx.fillText(bgState.tickerText, x, by + barH * 0.66);
+    ctx.restore();
+  }
+
+  else if (style === 'scribble') {
+    const m2 = margins();
+    ctx.strokeStyle = rgba(P.accent2, 0.30); ctx.lineWidth = 1.4;
+    for (let y = m2.top; y < H - m2.x * 0.4; y += BASE * 0.058) {
+      ctx.beginPath(); ctx.moveTo(m2.x * 0.35, y); ctx.lineTo(W - m2.x * 0.35, y); ctx.stroke();
+    }
+    ctx.strokeStyle = rgba(P.accent, 0.35); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(m2.x * 0.72, 0); ctx.lineTo(m2.x * 0.72, H); ctx.stroke();
+    ctx.strokeStyle = rgba(P.ink, 0.20); ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    for (const dd of bgState.doodles) {
+      ctx.save();
+      ctx.translate(W * dd.x, H * dd.y);
+      ctx.rotate(dd.rot + Math.sin(t * 0.8 + dd.ph) * 0.06);
+      const s = BASE * dd.s;
+      ctx.beginPath();
+      if (dd.kind === 'star') {
+        for (let k = 0; k < 10; k++) {
+          const rr = k % 2 === 0 ? s : s * 0.45;
+          const a = k / 10 * TAU;
+          ctx[k === 0 ? 'moveTo' : 'lineTo'](Math.cos(a) * rr, Math.sin(a) * rr);
+        }
+        ctx.closePath();
+      } else if (dd.kind === 'spiral') {
+        for (let a = 0; a < TAU * 2.4; a += 0.35) {
+          const rr = s * a / (TAU * 2.4);
+          ctx[a === 0 ? 'moveTo' : 'lineTo'](Math.cos(a) * rr, Math.sin(a) * rr);
+        }
+      } else if (dd.kind === 'arrow') {
+        ctx.moveTo(-s, s * 0.4); ctx.quadraticCurveTo(0, -s * 0.5, s, 0);
+        ctx.moveTo(s * 0.5, -s * 0.25); ctx.lineTo(s, 0); ctx.lineTo(s * 0.45, s * 0.35);
+      } else if (dd.kind === 'ring') {
+        ctx.ellipse(0, 0, s, s * 0.75, 0.3, 0, TAU);
+      } else {
+        ctx.moveTo(-s, 0);
+        for (let k = 1; k <= 4; k++) ctx.lineTo(-s + k * s * 0.5, (k % 2 ? -1 : 1) * s * 0.35);
+      }
+      ctx.stroke();
+      ctx.restore();
     }
   }
 
@@ -1689,7 +1944,7 @@ async function preloadFonts() {
 function preloadImages() {
   const jobs = [];
   SLIDES.forEach((s, i) => {
-    if (s.kind !== 'image') return;
+    if (s.kind !== 'image' && !(s.kind === 'meme' && s.src)) return;
     const src = s.src_data || s.src;
     const el = new Image();
     IMGS[i] = { el, ok: false };

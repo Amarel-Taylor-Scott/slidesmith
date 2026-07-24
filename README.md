@@ -41,7 +41,14 @@ python3 -m slidesmith gallery --dir out/demo  # browsable index.html of a folder
 ## Your own content
 
 A deck is a small JSON file; slide kinds: `title`, `text`, `quote`, `list`,
-`stat`, `image`, `chart`, `outro`.
+`stat`, `image`, `chart`, `meme`, `headline`, `outro`.
+
+**Memes**: `{"kind": "meme", "top": "AI in movies:", "bottom": "robot uprising",
+"src": "optional.jpg"}` — classic white-with-black-stroke text that pops in,
+over an image or the theme background. **Headlines**: `{"kind": "headline",
+"tag": "TECH", "text": "The story", "source": "outlet"}` — tag chip, accent
+side-bar, source line; on the `broadcast` theme a rolling bottom ticker shows
+`deck.ticker` strings (auto-derived from headline texts if omitted).
 
 ```json
 {
@@ -97,7 +104,7 @@ have to type*."` — and they render in the accent color across titles, headings
 body copy, quotes, list items and captions. Punctuation can sit on either side
 of the markers.
 
-## The eight themes
+## The eleven themes
 
 | theme | look |
 |---|---|
@@ -108,17 +115,22 @@ of the markers.
 | `constellation` | star field with linked threads |
 | `ribbon` | luminous bands flowing through dusk |
 | `mono` | brutalist grotesk, stark grid, one accent, outlined numerals |
+| `comic` | halftone pop, starbursts, loud outlined type |
+| `broadcast` | news desk: lower thirds, tag chips, rolling DIGEST ticker |
+| `scribble` | notebook rules, handwritten ink, doodles |
 | `terminal` | CRT phosphor, typed reveals, scanlines |
 
 A theme fixes the family; the seed picks everything inside it — palette (with a
 hard WCAG-contrast floor for text), fonts, background parameters, transition
 sequence, motion timing, and the soundtrack (key, mode, tempo, pattern).
 
-## Bundled packs (10 niches)
+## Bundled packs (12 niches)
 
 `ai_tips`, `luxe_prompting` (branded), `quotes`, `stock_trading` (with chart
 replays; outros carry "education · not financial advice"), `planting`, `study`
-(exam/SAT prep), `language`, `sleep`, `calisthenics`, `demo`. Every pack is a
+(exam/SAT prep), `language`, `sleep`, `calisthenics`, `ai_memes` (original
+humor, meme slides), `tech_history` (news-digest style — real, verifiable
+events with its own ticker), `demo`. Every pack is a
 content *pool* — hooks, items, stats, outros — so one pack yields endless
 distinct decks. Pair with any theme:
 

@@ -32,6 +32,29 @@ def test_bad_decks_are_caught():
     assert validate_deck({"title": "x", "slides": []})
 
 
+def test_meme_and_headline_validation():
+    ok = {"title": "x", "slides": [
+        {"kind": "meme", "top": "AI in movies:", "bottom": "uprising"},
+        {"kind": "meme", "bottom": "just the punchline"},
+        {"kind": "headline", "tag": "1997", "text": "Deep Blue wins", "source": "IBM"},
+        {"kind": "headline", "text": "tagless headline"},
+    ]}
+    assert validate_deck(ok) == []
+    assert validate_deck({"title": "x", "slides": [{"kind": "meme"}]})
+    assert validate_deck({"title": "x", "slides": [{"kind": "headline"}]})
+
+
+def test_ticker_passthrough():
+    from slidesmith.spec import build_spec
+    deck = {"title": "t", "ticker": ["a", "b"],
+            "slides": [{"kind": "headline", "text": "H one"}, {"kind": "outro"}]}
+    spec = build_spec(deck, seed=1, theme="broadcast")
+    assert spec["ticker"] == ["a", "b"]
+    auto = build_spec({"title": "t", "slides": [{"kind": "headline", "text": "H one"},
+                                                {"kind": "outro"}]}, seed=1, theme="broadcast")
+    assert auto["ticker"] == ["H one"]
+
+
 def test_chart_slide_validation():
     ok = {"title": "x", "slides": [
         {"kind": "chart"},

@@ -32,6 +32,16 @@ FONT_META = {
                 "fallback": "sans-serif", "italic": False},
     "JetBrains Mono": {"google": "JetBrains+Mono:wght@400;500;700", "display_weight": 700,
                        "fallback": "monospace", "italic": False},
+    "Bangers": {"google": "Bangers", "display_weight": 400,
+                "fallback": "sans-serif", "italic": False},
+    "Comic Neue": {"google": "Comic+Neue:wght@400;700", "display_weight": 700,
+                   "fallback": "sans-serif", "italic": False},
+    "Caveat": {"google": "Caveat:wght@400;600;700", "display_weight": 700,
+               "fallback": "cursive", "italic": False},
+    "Patrick Hand": {"google": "Patrick+Hand", "display_weight": 400,
+                     "fallback": "cursive", "italic": False},
+    "Oswald": {"google": "Oswald:wght@500;600;700", "display_weight": 600,
+               "fallback": "sans-serif", "italic": False},
 }
 
 MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
@@ -56,7 +66,7 @@ def embed_images(spec: dict, base_dir: str | Path = ".") -> dict:
     base = Path(base_dir)
     missing = []
     for s in spec["slides"]:
-        if s.get("kind") != "image" or s.get("src_data"):
+        if s.get("kind") not in ("image", "meme") or s.get("src_data") or not s.get("src"):
             continue
         src = str(s.get("src", ""))
         if src.startswith("data:"):

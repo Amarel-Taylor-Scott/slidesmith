@@ -22,6 +22,8 @@ KIND_FIELDS = {
     "stat": {"req": ["value", "label"], "opt": ["prefix", "suffix"]},
     "image": {"req": ["src"], "opt": ["caption", "heading"]},
     "chart": {"req": [], "opt": ["symbol", "label", "series", "candles", "prefix"]},
+    "meme": {"req": [], "opt": ["top", "bottom", "src"]},
+    "headline": {"req": ["text"], "opt": ["tag", "source"]},
     "outro": {"req": [], "opt": ["text", "cta"]},
 }
 
@@ -67,6 +69,8 @@ def validate_deck(deck: dict) -> list[str]:
                     errors.append(f"{where} series must be a list of >=8 numbers (or omitted for a seeded replay)")
             if "candles" in s and not isinstance(s["candles"], bool):
                 errors.append(f"{where} candles must be true/false")
+        if kind == "meme" and not (s.get("top") or s.get("bottom")):
+            errors.append(f"{where} meme needs 'top' text, 'bottom' text, or both")
     return errors
 
 
@@ -115,6 +119,8 @@ def auto_deck(pack: dict, rng: Rng, items: int = 4, brand: str | None = None) ->
     deck = {"title": slides[0].get("text") or pack.get("topic", "Untitled"),
             "slides": slides,
             "_base_dir": pack.get("_base_dir", ".")}
+    if pack.get("ticker"):
+        deck["ticker"] = list(pack["ticker"])
     b = brand or pack.get("brand")
     if b:
         deck["brand"] = b

@@ -1,0 +1,42 @@
+{
+  "name": "tech_history",
+  "topic": "tech history digest (real, verifiable events)",
+  "ticker": [
+    "1971 · first networked email picks the @ sign",
+    "1991 · the first web page goes live at CERN",
+    "1997 · Deep Blue defeats Kasparov",
+    "2007 · the iPhone reboots the phone",
+    "2012 · AlexNet kicks off the deep-learning era",
+    "2022 · ChatGPT hits a million users in five days"
+  ],
+  "hooks": [
+    {"kind": "title", "text": "This week in tech history", "kicker": "rewind"},
+    {"kind": "title", "text": "Tech history that explains *today*", "kicker": "digest"},
+    {"kind": "title", "text": "How we got here, in five headlines", "kicker": "tech rewind"}
+  ],
+  "items": [
+    {"kind": "headline", "tag": "1971", "source": "ARPANET era",
+     "text": "Ray Tomlinson sends the first networked email — and picks the *@* sign"},
+    {"kind": "headline", "tag": "1991", "source": "CERN",
+     "text": "Tim Berners-Lee puts the first *web page* online"},
+    {"kind": "headline", "tag": "1997", "source": "IBM",
+     "text": "Deep Blue defeats world chess champion Garry Kasparov"},
+    {"kind": "headline", "tag": "2007", "source": "Macworld keynote",
+     "text": "The iPhone *reboots* the idea of a phone"},
+    {"kind": "headline", "tag": "2008", "source": "cryptography mailing list",
+     "text": "The Bitcoin whitepaper appears, signed *Satoshi Nakamoto*"},
+    {"kind": "headline", "tag": "2012", "source": "ImageNet challenge",
+     "text": "AlexNet cracks ImageNet and kicks off the *deep-learning* era"},
+    {"kind": "headline", "tag": "2022", "source": "OpenAI",
+     "text": "ChatGPT reaches a million users in *five days*"},
+    {"kind": "text", "heading": "The pattern",
+     "body": "Every wave looked like a *toy* first — email, the web, smartphones, chatbots. The next toy is already here."}
+  ],
+  "stats": [
+    {"kind": "stat", "value": 5, "label": "days for ChatGPT to reach a million users"}
+  ],
+  "outros": [
+    {"kind": "outro", "text": "history compounds", "cta": "follow for weekly digests"},
+    {"kind": "outro", "cta": "save this timeline"}
+  ]
+}
