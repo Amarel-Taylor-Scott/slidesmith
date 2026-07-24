@@ -1,0 +1,43 @@
+{
+  "name": "ai_news",
+  "topic": "AI era news digest (real, verifiable events)",
+  "ticker": [
+    "2017 · 'Attention Is All You Need' introduces the transformer",
+    "2020 · GPT-3 shows scale is a strategy",
+    "2022 · ChatGPT reaches a million users in five days",
+    "2023 · GPT-4 passes the bar exam",
+    "2024 · AI pioneers win Nobel Prizes in physics and chemistry",
+    "2025 · reasoning models make thinking-before-answering the default"
+  ],
+  "hooks": [
+    {"kind": "title", "text": "The AI era, in headlines", "kicker": "news digest"},
+    {"kind": "title", "text": "How AI took over the decade", "kicker": "recap"},
+    {"kind": "title", "text": "AI news that actually mattered", "kicker": "signal, not noise"}
+  ],
+  "items": [
+    {"kind": "headline", "tag": "2017", "source": "Google research",
+     "text": "'Attention Is All You Need' introduces the *transformer* — the architecture behind everything since"},
+    {"kind": "headline", "tag": "2020", "source": "OpenAI",
+     "text": "GPT-3 proves that *scale itself* is a strategy"},
+    {"kind": "headline", "tag": "2022", "source": "launch week",
+     "text": "ChatGPT hits a million users in *five days* and makes AI a household word"},
+    {"kind": "headline", "tag": "2022", "source": "open release",
+     "text": "Stable Diffusion puts image generation on *anyone's* laptop"},
+    {"kind": "headline", "tag": "2023", "source": "model race",
+     "text": "GPT-4 passes the bar exam; open-weight models close in fast"},
+    {"kind": "headline", "tag": "2024", "source": "Stockholm",
+     "text": "Hinton, Hopfield, Hassabis and Jumper — *Nobel Prizes* go to neural networks and AlphaFold"},
+    {"kind": "headline", "tag": "2025", "source": "reasoning era",
+     "text": "Reasoning models make *thinking before answering* the new default"},
+    {"kind": "text", "heading": "The pattern",
+     "body": "Every wave was dismissed as a *toy* — chatbots, image models, agents. The toys keep eating the roadmap."}
+  ],
+  "stats": [
+    {"kind": "stat", "value": 5, "label": "days for ChatGPT to reach a million users"},
+    {"kind": "stat", "value": 2, "label": "Nobel Prizes claimed by AI research in a single week of 2024"}
+  ],
+  "outros": [
+    {"kind": "outro", "text": "stay ahead of the curve", "cta": "follow for AI digests"},
+    {"kind": "outro", "cta": "save this timeline"}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "money_psychology",
+  "topic": "behavioral finance & money psychology",
+  "hooks": [
+    {"kind": "title", "text": "Your brain is bad with money. Here's how.", "kicker": "money psychology"},
+    {"kind": "title", "text": "Why smart people make dumb money moves", "kicker": "behavioral finance"},
+    {"kind": "title", "text": "The psychology hiding in your wallet", "kicker": "mind & money"}
+  ],
+  "items": [
+    {"kind": "text", "heading": "Loss aversion",
+     "body": "Losing $100 hurts about *twice* as much as winning $100 feels good. That's why you hold losers too long and sell winners too early."},
+    {"kind": "text", "heading": "Anchoring",
+     "body": "The 'was $200, now $89' tag works because your brain grabs the *first* number it sees and negotiates down from there."},
+    {"kind": "text", "heading": "Lifestyle creep",
+     "body": "Every raise quietly becomes the new baseline. The fix: automate savings *the same day* the raise lands."},
+    {"kind": "text", "heading": "The sunk cost trap",
+     "body": "Money you already spent is *gone*. Finishing a bad investment 'to get your money's worth' just spends more of your time on it."},
+    {"kind": "text", "heading": "Mental accounting",
+     "body": "A tax refund feels like *free money* — but it spends exactly like salary. Your brain keeps separate jars; your net worth doesn't."},
+    {"kind": "text", "heading": "Hedonic adaptation",
+     "body": "The new car thrill fades in weeks; the payments last *years*. Buy experiences and buybacks of your own time — they fade slower."},
+    {"kind": "list", "heading": "Defaults that beat willpower",
+     "items": ["Automate investing on payday", "Keep a 24-hour rule for wants", "Unsave your card from shops", "Name your accounts by goal", "Review subscriptions quarterly"]}
+  ],
+  "stats": [
+    {"kind": "stat", "value": 2, "suffix": "×", "label": "how much more a loss hurts than an equal gain feels good (Kahneman & Tversky)"}
+  ],
+  "outros": [
+    {"kind": "outro", "text": "your brain lies about money", "cta": "follow for money psychology"},
+    {"kind": "outro", "cta": "send this to your spender friend"}
+  ]
+}

@@ -42,6 +42,10 @@ FONT_META = {
                      "fallback": "cursive", "italic": False},
     "Oswald": {"google": "Oswald:wght@500;600;700", "display_weight": 600,
                "fallback": "sans-serif", "italic": False},
+    "IBM Plex Mono": {"google": "IBM+Plex+Mono:wght@400;500;600", "display_weight": 600,
+                      "fallback": "monospace", "italic": False},
+    "Anton": {"google": "Anton", "display_weight": 400,
+              "fallback": "sans-serif", "italic": False},
 }
 
 MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",

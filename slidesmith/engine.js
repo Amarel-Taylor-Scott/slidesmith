@@ -1119,6 +1119,37 @@ function initBg() {
   } else if (BG.style === 'neon') {
     st.sunX = r.u(0.35, 0.65);
     st.speed = r.u(0.5, 0.9);
+  } else if (BG.style === 'blueprint') {
+    st.cells = BG.cells || 11;
+    const n = BG.marks || 7;
+    st.marks = [];
+    for (let i = 0; i < n; i++) {
+      st.marks.push({
+        kind: r.pick(['circle', 'rect', 'cross', 'arc']),
+        x: r.pick([r.u(0.03, 0.20), r.u(0.80, 0.97)]),
+        y: r.u(0.08, 0.92), s: r.u(0.045, 0.14),
+        rot: r.u(0, TAU), spin: r.u(-0.06, 0.06), ph: r.u(0, TAU),
+      });
+    }
+  } else if (BG.style === 'tabloid') {
+    const nc = BG.columns || 3;
+    st.cols = [];
+    for (let i = 0; i < nc; i++) {
+      const lines = [];
+      const ln = r.i(9, 15);
+      for (let k = 0; k < ln; k++) lines.push(r.u(0.55, 1.0));
+      st.cols.push({
+        x: i % 2 === 0 ? r.u(0.015, 0.05) : r.u(0.86, 0.93),
+        y: r.u(0.16, 0.5), w: r.u(0.055, 0.09), lines,
+      });
+    }
+    st.stampX = r.pick([r.u(0.08, 0.18), r.u(0.82, 0.92)]);
+    st.stampY = r.u(0.16, 0.3);
+    st.stampR = r.u(0.075, 0.11);
+    st.stampRot = r.u(-0.5, 0.5);
+    st.bars = [];
+    const nb = r.i(14, 22);
+    for (let i = 0; i < nb; i++) st.bars.push(r.u(0.25, 1));
   }
   bgState = st;
 }
@@ -1128,7 +1159,7 @@ function drawBg(t, idx, idxT) {
   ctx.save();
   const style = BG.style;
 
-  if (style === 'paper' || style === 'bauhaus' || style === 'mono' || style === 'comic' || style === 'scribble') {
+  if (style === 'paper' || style === 'bauhaus' || style === 'mono' || style === 'comic' || style === 'scribble' || style === 'tabloid') {
     ctx.fillStyle = P.bg; ctx.fillRect(0, 0, W, H);
     const g = ctx.createRadialGradient(W / 2, H * 0.4, 0, W / 2, H * 0.4, Math.max(W, H) * 0.8);
     g.addColorStop(0, rgba(P.bg2, 0)); g.addColorStop(1, rgba(P.bg2, 0.55));
@@ -1317,6 +1348,114 @@ function drawBg(t, idx, idxT) {
       }
       ctx.stroke();
       ctx.restore();
+    }
+  }
+
+  else if (style === 'blueprint') {
+    const cell = W / bgState.cells;
+    const minor = cell / 4;
+    const off = (t * cell * 0.02) % minor;
+    ctx.strokeStyle = rgba(P.ink, 0.045); ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = -minor + off; x < W + minor; x += minor) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+    for (let y = -minor + off; y < H + minor; y += minor) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+    ctx.stroke();
+    ctx.strokeStyle = rgba(P.ink, 0.10); ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    for (let x = -cell + off * 4; x < W + cell; x += cell) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+    for (let y = -cell + off * 4; y < H + cell; y += cell) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+    ctx.stroke();
+    const inset = margins().x * 0.38;
+    ctx.strokeStyle = rgba(P.accent, 0.40); ctx.lineWidth = Math.max(1.5, BASE * 0.0024);
+    ctx.strokeRect(inset, inset, W - inset * 2, H - inset * 2);
+    const tick = BASE * 0.016;
+    ctx.strokeStyle = rgba(P.accent, 0.55); ctx.lineWidth = Math.max(1.5, BASE * 0.0028);
+    ctx.beginPath();
+    for (const [cx, cy] of [[inset, inset], [W - inset, inset], [inset, H - inset], [W - inset, H - inset]]) {
+      ctx.moveTo(cx - tick, cy); ctx.lineTo(cx + tick, cy);
+      ctx.moveTo(cx, cy - tick); ctx.lineTo(cx, cy + tick);
+    }
+    ctx.stroke();
+    ctx.save();
+    ctx.setLineDash([BASE * 0.010, BASE * 0.008]);
+    ctx.lineWidth = Math.max(1.2, BASE * 0.0020);
+    for (const mk of bgState.marks) {
+      ctx.save();
+      ctx.translate(W * mk.x, H * mk.y);
+      ctx.rotate(mk.rot + t * mk.spin);
+      const s = BASE * mk.s;
+      const pulse = 0.12 + 0.08 * (Math.sin(t * 0.5 + mk.ph) * 0.5 + 0.5);
+      ctx.strokeStyle = rgba(mk.kind === 'arc' ? P.accent2 : P.accent, pulse);
+      ctx.beginPath();
+      if (mk.kind === 'circle') {
+        ctx.arc(0, 0, s, 0, TAU);
+        ctx.moveTo(-s * 1.25, 0); ctx.lineTo(s * 1.25, 0);
+        ctx.moveTo(0, -s * 1.25); ctx.lineTo(0, s * 1.25);
+      } else if (mk.kind === 'rect') {
+        ctx.rect(-s, -s * 0.66, s * 2, s * 1.32);
+        ctx.moveTo(-s, -s * 0.66); ctx.lineTo(s, s * 0.66);
+      } else if (mk.kind === 'cross') {
+        ctx.moveTo(-s, 0); ctx.lineTo(s, 0);
+        ctx.moveTo(0, -s); ctx.lineTo(0, s);
+        ctx.moveTo(0, 0); ctx.arc(0, 0, s * 0.45, 0, TAU);
+      } else {
+        ctx.arc(0, 0, s, 0.2, Math.PI * 1.2);
+        ctx.moveTo(s * 0.7, 0); ctx.lineTo(s * 1.1, 0);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  else if (style === 'tabloid') {
+    const inset = margins().x * 0.4;
+    ctx.fillStyle = P.accent;
+    ctx.fillRect(0, 0, W, Math.max(3, BASE * 0.006));
+    ctx.strokeStyle = rgba(P.ink, 0.75);
+    ctx.lineWidth = Math.max(3, BASE * 0.006);
+    ctx.beginPath(); ctx.moveTo(inset, inset); ctx.lineTo(W - inset, inset); ctx.stroke();
+    ctx.lineWidth = Math.max(1.2, BASE * 0.0018);
+    ctx.beginPath(); ctx.moveTo(inset, inset + BASE * 0.012); ctx.lineTo(W - inset, inset + BASE * 0.012); ctx.stroke();
+    const lh = BASE * 0.008, gap = BASE * 0.0135;
+    for (const col of bgState.cols) {
+      const cx = W * col.x, cw = W * col.w;
+      let cy = H * col.y;
+      for (let k = 0; k < col.lines.length; k++) {
+        const shimmer = 0.07 + 0.035 * (Math.sin(t * 0.6 + k * 1.7 + cx) * 0.5 + 0.5);
+        ctx.fillStyle = rgba(P.ink, shimmer);
+        ctx.fillRect(cx, cy, cw * col.lines[k], lh);
+        cy += lh + gap;
+      }
+    }
+    if (BG.stamp) {
+      ctx.save();
+      ctx.translate(W * bgState.stampX, H * bgState.stampY);
+      ctx.rotate(bgState.stampRot + Math.sin(t * 0.4) * 0.04);
+      const R = BASE * bgState.stampR;
+      ctx.strokeStyle = rgba(P.accent, 0.30);
+      ctx.lineWidth = Math.max(2, BASE * 0.0034);
+      ctx.setLineDash([BASE * 0.012, BASE * 0.007]);
+      ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(0, 0, R * 0.78, 0, TAU); ctx.stroke();
+      ctx.beginPath();
+      for (let k = 0; k < 10; k++) {
+        const rr = k % 2 === 0 ? R * 0.52 : R * 0.24;
+        const a = k / 10 * TAU - Math.PI / 2;
+        ctx[k === 0 ? 'moveTo' : 'lineTo'](Math.cos(a) * rr, Math.sin(a) * rr);
+      }
+      ctx.closePath(); ctx.stroke();
+      ctx.restore();
+    }
+    const bh = BASE * 0.026, bwTot = BASE * 0.095;
+    let bx = W - inset - bwTot;
+    const by = H - inset - bh;
+    ctx.fillStyle = rgba(P.ink, 0.32);
+    const unit = bwTot / bgState.bars.length;
+    for (const b of bgState.bars) {
+      ctx.fillRect(bx, by, Math.max(1, unit * 0.55 * b), bh);
+      bx += unit;
     }
   }
 

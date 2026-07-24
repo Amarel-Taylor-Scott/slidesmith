@@ -227,6 +227,36 @@ def notebook_light(rng: Rng, opts: dict) -> dict:
     )
 
 
+def blueprint_dark(rng: Rng, opts: dict) -> dict:
+    """Drafting-table blue, chalk-white line work, cyan + amber markups (blueprint)."""
+    h = rng.uniform(208, 226)
+    bg = hsl_hex(h, rng.uniform(0.45, 0.62), rng.uniform(0.10, 0.14))
+    bg2 = hsl_hex(h + rng.uniform(-8, 10), rng.uniform(0.48, 0.66), rng.uniform(0.16, 0.21))
+    a_h = rng.uniform(185, 200)
+    return _finish(
+        bg, bg2,
+        (h, 0.25, 0.93),
+        (a_h, rng.uniform(0.70, 0.92), rng.uniform(0.60, 0.70)),
+        (rng.uniform(34, 48), rng.uniform(0.75, 0.95), rng.uniform(0.60, 0.70)),
+        "dark",
+    )
+
+
+def newsprint_light(rng: Rng, opts: dict) -> dict:
+    """Cold-press newsprint, heavy ink, tabloid red + press blue (tabloid)."""
+    h = rng.uniform(38, 52)
+    bg = hsl_hex(h, rng.uniform(0.08, 0.18), rng.uniform(0.90, 0.94))
+    bg2 = hsl_hex(h, rng.uniform(0.10, 0.20), rng.uniform(0.83, 0.87))
+    a_h = rng.choice([rng.uniform(352, 360), rng.uniform(0, 8)])
+    return _finish(
+        bg, bg2,
+        (h, 0.15, 0.09),
+        (a_h, rng.uniform(0.72, 0.92), rng.uniform(0.40, 0.48)),
+        (rng.uniform(214, 232), rng.uniform(0.55, 0.80), rng.uniform(0.34, 0.44)),
+        "light",
+    )
+
+
 RECIPES = {
     "jewel_dark": jewel_dark,
     "paper_light": paper_light,
@@ -237,6 +267,8 @@ RECIPES = {
     "pop_bold": pop_bold,
     "studio_dark": studio_dark,
     "notebook_light": notebook_light,
+    "blueprint_dark": blueprint_dark,
+    "newsprint_light": newsprint_light,
 }
 
 

@@ -8,7 +8,7 @@ from slidesmith.themes import THEMES
 VALID_TRANSITIONS = {"crossfade", "wipe", "push", "circle", "blinds", "zoom", "glitch"}
 VALID_ENTRANCES = {"rise", "cascade", "tracking", "lines", "type"}
 ENGINE_BG_STYLES = {"aurora", "paper", "neon", "bauhaus", "constellation", "terminal",
-                    "ribbon", "mono", "comic", "broadcast", "scribble"}
+                    "ribbon", "mono", "comic", "broadcast", "scribble", "blueprint", "tabloid"}
 
 
 def test_every_theme_is_fully_wired():

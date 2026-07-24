@@ -1,0 +1,29 @@
+{
+  "name": "office_memes",
+  "topic": "corporate & remote work humor (original)",
+  "hooks": [
+    {"kind": "title", "text": "Corporate memes, per my last email", "kicker": "office humor"},
+    {"kind": "title", "text": "POV: you have a calendar and it has you", "kicker": "relatable"},
+    {"kind": "title", "text": "This deck could have been an email", "kicker": "no agenda"}
+  ],
+  "items": [
+    {"kind": "meme", "top": "this meeting could have been an email", "bottom": "the email: could have been nothing"},
+    {"kind": "meme", "top": "\"quick sync\"", "bottom": "45 minutes. no agenda. no survivors."},
+    {"kind": "meme", "top": "me on camera: nodding thoughtfully", "bottom": "me off camera: making lunch"},
+    {"kind": "meme", "top": "\"per my last email\"", "bottom": "translation: I have already answered this"},
+    {"kind": "meme", "top": "calendar: no meetings today", "bottom": "calendar, five minutes later: surprise"},
+    {"kind": "meme", "top": "\"let's circle back\"", "bottom": "the circle: never closes"},
+    {"kind": "meme", "top": "Friday, 4:58 pm:", "bottom": "\"hey, got a sec? quick question\""},
+    {"kind": "list", "heading": "Corporate translation guide",
+     "items": ["\"Noted\" = deleted", "\"ASAP\" = when I remember", "\"Let's take this offline\" = never again", "\"Great question\" = I don't know", "\"We're aligned\" = I'm tired of arguing"]},
+    {"kind": "text", "heading": "The status update paradox",
+     "body": "The meeting about the project is now *blocking* the project."}
+  ],
+  "stats": [
+    {"kind": "stat", "value": 27, "label": "browser tabs open during one \"focused work block\""}
+  ],
+  "outros": [
+    {"kind": "outro", "text": "let's take this offline", "cta": "follow for weekly office humor"},
+    {"kind": "outro", "cta": "send this to your work bestie"}
+  ]
+}

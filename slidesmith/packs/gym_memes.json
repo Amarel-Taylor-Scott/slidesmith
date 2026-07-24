@@ -1,0 +1,29 @@
+{
+  "name": "gym_memes",
+  "topic": "gym & fitness humor (original)",
+  "hooks": [
+    {"kind": "title", "text": "Gym memes (light weight, baby)", "kicker": "fitness humor"},
+    {"kind": "title", "text": "POV: you have a gym membership", "kicker": "relatable"},
+    {"kind": "title", "text": "Five slides between sets", "kicker": "rest timer"}
+  ],
+  "items": [
+    {"kind": "meme", "top": "day 1 at the gym: unstoppable", "bottom": "day 2: stairs are now the enemy"},
+    {"kind": "meme", "top": "me: just a light workout today", "bottom": "also me: why can't I lift my arms"},
+    {"kind": "meme", "top": "rest day:", "bottom": "somehow the hardest workout of the week"},
+    {"kind": "meme", "top": "gym time: 60% lifting", "bottom": "40% staring at my phone between sets"},
+    {"kind": "meme", "top": "leg day:", "bottom": "proudly sponsored by handrails"},
+    {"kind": "meme", "top": "\"summer body starts now\"", "bottom": "me, every January. and April. and June."},
+    {"kind": "meme", "top": "new program day 1:", "bottom": "already shopping for the next program"},
+    {"kind": "list", "heading": "Gym personality types",
+     "items": ["The grunter", "The mirror influencer", "The equipment camper", "The superset sprinter", "The one who *lives* there"]},
+    {"kind": "text", "heading": "The protein paradox",
+     "body": "Tracked every gram of protein this week. Forgot to drink *water* entirely."}
+  ],
+  "stats": [
+    {"kind": "stat", "value": 3, "label": "sets planned. one set done. 45 minutes of scrolling."}
+  ],
+  "outros": [
+    {"kind": "outro", "text": "one more rep", "cta": "follow for gym humor"},
+    {"kind": "outro", "cta": "tag your gym buddy"}
+  ]
+}

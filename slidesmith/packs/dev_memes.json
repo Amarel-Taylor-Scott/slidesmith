@@ -1,0 +1,29 @@
+{
+  "name": "dev_memes",
+  "topic": "programming humor (original)",
+  "hooks": [
+    {"kind": "title", "text": "Dev memes your compiler warned you about", "kicker": "programming humor"},
+    {"kind": "title", "text": "POV: you write code for a living", "kicker": "relatable"},
+    {"kind": "title", "text": "Five slides. Zero merge conflicts.", "kicker": "dev life"}
+  ],
+  "items": [
+    {"kind": "meme", "top": "me: fixes one bug", "bottom": "the codebase: and in return, here are three more"},
+    {"kind": "meme", "top": "git commit -m \"minor changes\"", "bottom": "the diff: 47 files changed"},
+    {"kind": "meme", "top": "code review comment: \"why?\"", "bottom": "me, who wrote it six months ago: great question"},
+    {"kind": "meme", "top": "junior: what does this function do?", "bottom": "senior: nobody knows. don't touch it."},
+    {"kind": "meme", "top": "my code during the demo:", "bottom": "works perfectly. first time ever. deeply suspicious."},
+    {"kind": "meme", "top": "the documentation:", "bottom": "// TODO: write documentation"},
+    {"kind": "meme", "top": "QA: found an edge case", "bottom": "me: that's not an edge, that's a cliff"},
+    {"kind": "list", "heading": "The five stages of debugging",
+     "items": ["That can't happen", "That shouldn't happen", "Why is it happening?", "Oh. *Oh no.*", "How did this ever work?"]},
+    {"kind": "text", "heading": "The senior dev paradox",
+     "body": "Ten years of experience means you now Google the same errors — just *faster*."}
+  ],
+  "stats": [
+    {"kind": "stat", "value": 2, "label": "hard problems in CS: cache invalidation, naming things, and off-by-one errors"}
+  ],
+  "outros": [
+    {"kind": "outro", "text": "ship it", "cta": "follow for daily dev humor"},
+    {"kind": "outro", "cta": "tag someone mid-deploy"}
+  ]
+}

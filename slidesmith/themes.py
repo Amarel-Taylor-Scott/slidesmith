@@ -1,4 +1,4 @@
-"""Six visual engines. A theme fixes the family (background field, type,
+"""The visual engines. A theme fixes the family (background field, type,
 allowed transitions, music moods); the seed picks everything inside it —
 so one theme still never produces the same deck twice.
 """
@@ -161,6 +161,37 @@ THEMES: dict[str, dict] = {
                "grain": (0.04, 0.08), "vignette": 0.10},
         "music_moods": ["soft", "playful"],
         "transition_dur": (0.6, 0.9),
+    },
+    "blueprint": {
+        "label": "Blueprint Draft",
+        "tagline": "drafting grid, dashed construction, cyan markups",
+        "palette": {"recipe": "blueprint_dark"},
+        "fonts": [
+            {"display": "IBM Plex Mono", "body": "Inter"},
+            {"display": "Space Grotesk", "body": "IBM Plex Mono"},
+        ],
+        "title_case": "upper",
+        "transitions": ["wipe", "push", "blinds", "crossfade"],
+        "entrances": ["lines", "rise", "cascade"],
+        "bg": {"style": "blueprint", "cells": (9, 13), "marks": (5, 9),
+               "grain": (0.03, 0.06), "vignette": 0.26},
+        "music_moods": ["techy", "spacey"],
+        "transition_dur": (0.6, 0.85),
+    },
+    "tabloid": {
+        "label": "Tabloid Front",
+        "tagline": "newsprint columns, stamped extras, headline ink",
+        "palette": {"recipe": "newsprint_light"},
+        "fonts": [
+            {"display": "Anton", "body": "Inter"},
+        ],
+        "title_case": "upper",
+        "transitions": ["push", "wipe", "blinds"],
+        "entrances": ["cascade", "rise"],
+        "bg": {"style": "tabloid", "columns": (2, 3), "stamp": True,
+               "grain": (0.06, 0.10), "vignette": 0.12},
+        "music_moods": ["playful", "techy"],
+        "transition_dur": (0.5, 0.75),
     },
     "terminal": {
         "label": "Terminal Phosphor",

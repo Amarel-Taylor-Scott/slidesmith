@@ -1,0 +1,34 @@
+{
+  "name": "kitchen_science",
+  "topic": "cooking science & kitchen myths",
+  "hooks": [
+    {"kind": "title", "text": "Kitchen science your grandma knew", "kicker": "cooking facts"},
+    {"kind": "title", "text": "Cooking myths, meet chemistry", "kicker": "kitchen science"},
+    {"kind": "title", "text": "Why your food does that", "kicker": "food nerdery"}
+  ],
+  "items": [
+    {"kind": "text", "heading": "Browning is chemistry",
+     "body": "The *Maillard reaction* — proteins meeting sugars above ~140°C — is why seared, roasted and toasted all taste like more."},
+    {"kind": "text", "heading": "Searing doesn't 'seal in juices'",
+     "body": "Classic myth. Searing builds *flavor*, not a waterproof crust. Resting the meat is what keeps it juicy."},
+    {"kind": "text", "heading": "Rest your meat",
+     "body": "Cut immediately and the juices flood the board. Rest a few minutes and they *redistribute* — same steak, better bite."},
+    {"kind": "text", "heading": "The alcohol doesn't all cook off",
+     "body": "Even after *30 minutes* of simmering, a good share of the alcohol remains. 'It all evaporates' is a myth."},
+    {"kind": "text", "heading": "Save your pasta water",
+     "body": "That cloudy water is *liquid starch* — a free emulsifier that turns oil and cheese into sauce instead of grease."},
+    {"kind": "text", "heading": "Soda vs. powder",
+     "body": "Baking *soda* needs an acid to fire; baking *powder* brings its own. Swap them blindly and the cake will tell on you."},
+    {"kind": "text", "heading": "Honey doesn't spoil",
+     "body": "Low water, high acidity — sealed honey stays edible for *decades*. Crystallized just means it's real."},
+    {"kind": "list", "heading": "Instant upgrades",
+     "items": ["Salt pasta water like the sea", "Toast spices before grinding", "Acid at the end, not just salt", "Room-temp eggs whip higher", "Rest anything you seared"]}
+  ],
+  "stats": [
+    {"kind": "stat", "value": 140, "suffix": "°C", "label": "where the Maillard reaction takes off — browning is chemistry, not luck"}
+  ],
+  "outros": [
+    {"kind": "outro", "text": "cook curious", "cta": "follow for kitchen science"},
+    {"kind": "outro", "cta": "send this to your house chef"}
+  ]
+}

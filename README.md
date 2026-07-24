@@ -29,7 +29,7 @@ python3 -m slidesmith record out/aurora-7.html
 More:
 
 ```bash
-python3 -m slidesmith themes                  # the eight visual engines
+python3 -m slidesmith themes                  # the thirteen visual engines
 python3 -m slidesmith packs                   # bundled content packs
 python3 -m slidesmith demo                    # one deck per theme (out/demo/)
 python3 -m slidesmith batch --pack quotes --count 5 --record
@@ -104,7 +104,7 @@ have to type*."` — and they render in the accent color across titles, headings
 body copy, quotes, list items and captions. Punctuation can sit on either side
 of the markers.
 
-## The eleven themes
+## The thirteen themes
 
 | theme | look |
 |---|---|
@@ -119,18 +119,23 @@ of the markers.
 | `broadcast` | news desk: lower thirds, tag chips, rolling DIGEST ticker |
 | `scribble` | notebook rules, handwritten ink, doodles |
 | `terminal` | CRT phosphor, typed reveals, scanlines |
+| `blueprint` | drafting grid, dashed construction marks, cyan + amber markups |
+| `tabloid` | newsprint front page: masthead rules, stamp, columns, barcode |
 
 A theme fixes the family; the seed picks everything inside it — palette (with a
 hard WCAG-contrast floor for text), fonts, background parameters, transition
 sequence, motion timing, and the soundtrack (key, mode, tempo, pattern).
 
-## Bundled packs (12 niches)
+## Bundled packs (20 niches)
 
 `ai_tips`, `luxe_prompting` (branded), `quotes`, `stock_trading` (with chart
 replays; outros carry "education · not financial advice"), `planting`, `study`
 (exam/SAT prep), `language`, `sleep`, `calisthenics`, `ai_memes` (original
 humor, meme slides), `tech_history` (news-digest style — real, verifiable
-events with its own ticker), `demo`. Every pack is a
+events with its own ticker), `demo`, plus the wave-2 set: `dev_memes`,
+`office_memes`, `gym_memes` (original humor), `ai_news` (AI-era digest with
+ticker), `money_psychology`, `brain_biases`, `space_facts` (ticker),
+`kitchen_science`. Every pack is a
 content *pool* — hooks, items, stats, outros — so one pack yields endless
 distinct decks. Pair with any theme:
 

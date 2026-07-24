@@ -1,0 +1,40 @@
+{
+  "name": "space_facts",
+  "topic": "space facts (real, verifiable)",
+  "ticker": [
+    "a day on Venus outlasts its year",
+    "Olympus Mons stands ~2.5× Everest",
+    "Saturn would float in a big enough bathtub",
+    "moon footprints can last millions of years",
+    "the Sun holds 99.8% of the solar system's mass"
+  ],
+  "hooks": [
+    {"kind": "title", "text": "Space facts that break your brain", "kicker": "astronomy"},
+    {"kind": "title", "text": "The universe is showing off", "kicker": "space facts"},
+    {"kind": "title", "text": "Five facts from very, very far away", "kicker": "look up"}
+  ],
+  "items": [
+    {"kind": "text", "heading": "A day longer than a year",
+     "body": "Venus spins so slowly that one rotation takes *243* Earth days — longer than its 225-day trip around the Sun."},
+    {"kind": "text", "heading": "The tallest mountain we know",
+     "body": "Olympus Mons on Mars rises about *22 km* — roughly 2.5× Everest — with a base the size of a country."},
+    {"kind": "text", "heading": "Saturn would float",
+     "body": "Saturn's average density is *less than water*. In an impossibly large bathtub, it floats."},
+    {"kind": "text", "heading": "Footprints that outlive nations",
+     "body": "No wind, no rain — Apollo bootprints on the Moon can last *millions of years*."},
+    {"kind": "text", "heading": "The Sun is basically everything",
+     "body": "About *99.8%* of the solar system's mass is the Sun. Every planet, moon and asteroid shares the rounding error."},
+    {"kind": "text", "heading": "More trees than stars",
+     "body": "Earth hosts roughly *3 trillion* trees — more than the estimated number of stars in the Milky Way."},
+    {"kind": "text", "heading": "Sunlight is old news",
+     "body": "Light takes *8 minutes 20 seconds* to reach us. You've never seen the Sun as it is — only as it was."}
+  ],
+  "stats": [
+    {"kind": "stat", "value": 243, "label": "Earth days for Venus to spin once — longer than its entire year"},
+    {"kind": "stat", "value": 22, "suffix": " km", "label": "height of Olympus Mons, about 2.5× Everest"}
+  ],
+  "outros": [
+    {"kind": "outro", "text": "keep looking up", "cta": "follow for space facts"},
+    {"kind": "outro", "cta": "share this with a stargazer"}
+  ]
+}

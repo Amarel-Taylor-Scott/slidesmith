@@ -1,0 +1,34 @@
+{
+  "name": "brain_biases",
+  "topic": "cognitive biases & mental models",
+  "hooks": [
+    {"kind": "title", "text": "Your brain is running old software", "kicker": "cognitive biases"},
+    {"kind": "title", "text": "Biases you used today without noticing", "kicker": "psychology"},
+    {"kind": "title", "text": "Five bugs in human thinking", "kicker": "mind hacks"}
+  ],
+  "items": [
+    {"kind": "text", "heading": "Confirmation bias",
+     "body": "You don't search for the truth — you search for *evidence you were right*. Notice what you never Google."},
+    {"kind": "text", "heading": "Survivorship bias",
+     "body": "In WWII, engineers wanted to armor bullet holes on returning planes. Abraham Wald said: armor where the holes *aren't* — those planes never made it back."},
+    {"kind": "text", "heading": "Dunning-Kruger effect",
+     "body": "Beginners overestimate because they can't yet see the size of the field. Real skill starts with '*it's complicated*'."},
+    {"kind": "text", "heading": "The planning fallacy",
+     "body": "You estimate the best case, live the average case. Take your estimate, then look at how long it took *last time*."},
+    {"kind": "text", "heading": "The spotlight effect",
+     "body": "Nobody noticed. They were busy worrying about whether *you* noticed them."},
+    {"kind": "text", "heading": "The IKEA effect",
+     "body": "We overvalue what we built ourselves — furniture, code, business plans. Ask an outsider before you fall in love."},
+    {"kind": "text", "heading": "Anchoring",
+     "body": "The first number in a negotiation isn't information — it's *gravity*. Set the anchor or discount it deliberately."},
+    {"kind": "list", "heading": "Quick debiasing kit",
+     "items": ["Ask: what would change my mind?", "Seek base rates, not stories", "Write estimates down first", "Invite one dissenting voice", "Sleep on reversible-looking calls"]}
+  ],
+  "stats": [
+    {"kind": "stat", "value": 1, "label": "question that defuses most biases: 'what would change my mind?'"}
+  ],
+  "outros": [
+    {"kind": "outro", "text": "think about thinking", "cta": "follow for mental models"},
+    {"kind": "outro", "cta": "send this to an overconfident friend"}
+  ]
+}
