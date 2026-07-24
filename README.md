@@ -198,4 +198,14 @@ python3 -m pytest tests/   # 35 tests: prng parity, palette contrast floors,
                            # HTML self-containment, CLI + gallery
 ```
 
+## Sibling frameworks
+
+Same architecture, different format — a seeded Python spec, one
+self-contained HTML drawn entirely on a `<canvas>`, and the same harness
+contract, so any of these repos' recorders can drive any other's output:
+
+- [`kinetype`](../kinetype) — kinetic-typography reels — one line per beat, full-screen motion type
+- [`datareel`](../datareel) — animated data stories — bar races, line draws, hero counters, leaderboards
+- [`quizreel`](../quizreel) — quiz/trivia shorts — question → countdown ring → reveal → score CTA
+
 MIT — see [LICENSE](LICENSE).
