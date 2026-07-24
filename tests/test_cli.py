@@ -44,3 +44,12 @@ def test_themes_and_packs_listings(capsys):
 def test_batch_generates_n(tmp_path):
     cli.main(["batch", "--pack", "ai_tips", "--count", "3", "--out", str(tmp_path)])
     assert len(list(tmp_path.glob("*.html"))) == 3
+
+
+def test_gallery_indexes_decks(tmp_path, capsys):
+    cli.main(["generate", "--pack", "demo", "--seed", "1", "--theme", "mono", "--out", str(tmp_path)])
+    cli.main(["generate", "--pack", "demo", "--seed", "2", "--theme", "ribbon", "--out", str(tmp_path)])
+    cli.main(["gallery", "--dir", str(tmp_path)])
+    index = (tmp_path / "index.html").read_text()
+    assert "mono-1.html" in index and "ribbon-2.html" in index
+    assert "slidesmith gallery" in index

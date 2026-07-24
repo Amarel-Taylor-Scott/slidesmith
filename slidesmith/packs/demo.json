@@ -7,8 +7,8 @@
     {"kind": "title", "text": "Type in motion", "kicker": "canvas first"}
   ],
   "items": [
-    {"kind": "text", "heading": "Every seed is a new design",
-     "body": "Palette, typography, motion and music are all derived from one number. Re-roll it and the whole deck changes character."},
+    {"kind": "text", "heading": "Every seed is a *new design*",
+     "body": "Palette, typography, motion and music are all derived from *one number*. Re-roll it and the whole deck changes character."},
     {"kind": "list", "heading": "What gets generated",
      "items": ["A legible seeded palette", "A display and body type pairing", "Transitions that never repeat back-to-back", "A soundtrack in a seeded key and tempo"]},
     {"kind": "quote", "text": "Style is knowing what to leave out, then leaving it out on time.",

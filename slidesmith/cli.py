@@ -125,6 +125,60 @@ def cmd_record(args):
     _record(args.rest)
 
 
+GALLERY_CSS = """
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#101014;color:#e8e8f0;font-family:system-ui,sans-serif;padding:40px 4vw}
+  h1{font-size:22px;letter-spacing:.06em;margin-bottom:6px}
+  p.sub{color:#8a8a99;font-size:13px;margin-bottom:28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+  a.card{display:block;text-decoration:none;color:inherit;background:#18181f;border-radius:12px;
+         overflow:hidden;border:1px solid #26262f;transition:transform .15s ease}
+  a.card:hover{transform:translateY(-3px)}
+  .thumb{aspect-ratio:9/16;max-height:300px;width:100%;object-fit:cover;display:block}
+  .swatch{aspect-ratio:9/10;display:flex;align-items:center;justify-content:center}
+  .swatch span{font-size:15px;font-weight:600;letter-spacing:.04em;text-align:center;padding:0 14px}
+  .meta{padding:12px 14px}
+  .meta .t{font-size:14px;font-weight:600;margin-bottom:4px}
+  .meta .m{font-size:11.5px;color:#8a8a99;letter-spacing:.04em}
+"""
+
+
+def cmd_gallery(args):
+    root = Path(args.dir)
+    specs = sorted(root.glob("*.spec.json"))
+    if not specs:
+        sys.exit(f"no .spec.json files in {root}/ — generate some decks first")
+    cards = []
+    esc = lambda s: str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    for sp in specs:
+        spec = json.loads(sp.read_text(encoding="utf-8"))
+        stem = sp.name.replace(".spec.json", "")
+        html = f"{stem}.html"
+        if not (root / html).exists():
+            continue
+        shots = sorted(root.glob(f"{stem}*shot*.png")) or sorted(root.glob(f"{stem}*.png"))
+        p = spec["palette"]
+        if shots:
+            visual = f'<img class="thumb" src="{shots[0].name}" alt="">'
+        else:
+            visual = (f'<div class="swatch" style="background:linear-gradient(160deg,{p["bg"]},{p["bg2"]})">'
+                      f'<span style="color:{p["ink"]}">{esc(spec["title"])}</span></div>')
+        meta = f'{spec["theme"]} · seed {spec["seed"]} · {spec["duration"]:.0f}s · {len(spec["slides"])} slides'
+        cards.append(
+            f'<a class="card" href="{html}">{visual}<div class="meta">'
+            f'<div class="t">{esc(spec["title"])}</div>'
+            f'<div class="m" style="color:{p["accent"]}">{meta}</div></div></a>')
+    out = root / f"{args.name}.html"
+    out.write_text(
+        "<!DOCTYPE html><html><head><meta charset='utf-8'>"
+        f"<title>slidesmith gallery — {esc(root)}</title><style>{GALLERY_CSS}</style></head><body>"
+        f"<h1>slidesmith gallery</h1><p class='sub'>{len(cards)} decks · {esc(root)}/ · "
+        "tap a card, then tap the deck to play</p>"
+        f"<div class='grid'>{''.join(cards)}</div></body></html>",
+        encoding="utf-8")
+    print(f"✓ {out}  ({len(cards)} decks)")
+
+
 def cmd_themes(_args):
     for name, th in THEMES.items():
         print(f"{name:14s} {th['label']:20s} — {th['tagline']}")
@@ -181,6 +235,11 @@ def main(argv=None):
     rec = sub.add_parser("record", help="deck HTML → MP4 (see record.py --help)")
     rec.add_argument("rest", nargs=argparse.REMAINDER)
     rec.set_defaults(fn=cmd_record)
+
+    ga = sub.add_parser("gallery", help="browsable index.html of every deck in a folder")
+    ga.add_argument("--dir", default="out")
+    ga.add_argument("--name", default="index")
+    ga.set_defaults(fn=cmd_gallery)
 
     sub.add_parser("themes", help="list visual engines").set_defaults(fn=cmd_themes)
     sub.add_parser("packs", help="list bundled content packs").set_defaults(fn=cmd_packs)

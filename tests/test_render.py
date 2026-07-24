@@ -32,7 +32,8 @@ def test_html_is_selfcontained_except_google_fonts():
 
 
 def test_every_theme_renders():
-    for theme in ("aurora", "editorial", "neon", "bauhaus", "constellation", "terminal"):
+    from slidesmith.themes import THEMES
+    for theme in THEMES:
         html = build_html(build_spec(GOOD, seed=9, theme=theme))
         assert "@@" not in html and "window.SPEC" in html
 

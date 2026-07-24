@@ -164,18 +164,41 @@ function fitBlock(x2, text, o) {
   return { px: lo, lines: best, h: best.length * lo * lh, lh };
 }
 
-/* Build positioned word tokens from fitted lines. */
-function toTokens(fit, cx, y0, align) {
+/* Build positioned word tokens from fitted lines (em = word-index Set for accent). */
+function toTokens(fit, cx, y0, align, em) {
   const out = [];
+  let gi = 0;
   fit.lines.forEach((L, li) => {
     const lx = align === 'left' ? cx : cx - L.width / 2;
     const y = y0 + li * fit.px * fit.lh + fit.px * 0.82;
-    for (const w of L.words) out.push({ t: w.t, x: lx + w.x, y, line: li });
+    for (const w of L.words) out.push({ t: w.t, x: lx + w.x, y, line: li, em: !!(em && em.has(gi++)) });
   });
   return out;
 }
 
 const upperIf = (s) => F.title_case === 'upper' ? String(s).toUpperCase() : String(s);
+
+/* `*emphasis*` markers: every asterisk toggles the span, so punctuation can sit
+   on either side of the marker ("*one number*." works). Asterisks are stripped;
+   a word is emphasized if any of its characters fell inside a span. */
+function parseEm(text) {
+  const out = []; const em = new Set(); let on = false;
+  for (const chunk of String(text).split(/\s+/).filter(Boolean)) {
+    let w = '', hot = false;
+    for (const ch of chunk) {
+      if (ch === '*') { on = !on; continue; }
+      if (on) hot = true;
+      w += ch;
+    }
+    if (w) { if (hot) em.add(out.length); out.push(w); }
+  }
+  return { plain: out.join(' '), em };
+}
+function shiftSet(set, n) {
+  const out = new Set();
+  for (const v of set) out.add(v + n);
+  return out;
+}
 
 /* ---------------------------------------------------------------- layouts */
 let LAYOUTS = [];
@@ -204,7 +227,7 @@ function buildSlideLayout(s, idx) {
     const fit = fitBlock(x2, text, o);
     const b = block(Object.assign({}, o.blk, {
       px: fit.px, lh: fit.lh, fit,
-      tokens: toTokens(fit, o.align === 'left' ? o.x : W / 2, o.y0, o.align || 'center'),
+      tokens: toTokens(fit, o.align === 'left' ? o.x : W / 2, o.y0, o.align || 'center', o.em),
       linesText: fit.lines.map(L => L.words.map(w => w.t).join(' ')),
       lineWidths: fit.lines.map(L => L.width),
       x: o.x, y0: o.y0, align: o.align || 'center',
@@ -214,10 +237,12 @@ function buildSlideLayout(s, idx) {
   };
 
   if (s.kind === 'title') {
-    const kick = s.kicker ? upperIf(s.kicker) : null;
+    const kick = s.kicker ? upperIf(parseEm(s.kicker).plain) : null;
+    const pe = parseEm(s.text);
     const tPx = BASE * (F.title_case === 'upper' ? 0.115 : 0.15);
-    const fit = fitBlock(x2, upperIf(s.text), {
-      maxW, maxH: H * 0.36, maxPx: tPx, font: (px) => fontStr('display', px),
+    const fit = fitBlock(x2, upperIf(pe.plain), {
+      maxW: maxW - (isTerm ? BASE * 0.06 : 0),
+      maxH: H * 0.36, maxPx: tPx, font: (px) => fontStr('display', px),
       lh: 1.08, tracking: F.title_case === 'upper' ? 0.02 : 0,
     });
     let y = H * 0.46 - fit.h / 2;
@@ -234,39 +259,45 @@ function buildSlideLayout(s, idx) {
     blocks.push(block({
       reveal: revealOf === 'type' ? 'type' : (entrance === 'tracking' ? 'tracking' : 'word'),
       role: 'display', color: P.ink, px: fit.px, lh: fit.lh,
-      tokens: toTokens(fit, W / 2, y, 'center'),
+      tokens: toTokens(fit, W / 2, y, 'center', pe.em),
       linesText: fit.lines.map(L => L.words.map(w => w.t).join(' ')),
       lineWidths: fit.lines.map(L => L.width),
       y0: y, align: 'center', delay: 0.18, glow: SPEC.bg.style === 'neon',
       tracking: F.title_case === 'upper' ? 0.02 : 0,
     }));
-    deco.push({ type: 'bar', x: W / 2, y: y + fit.h + BASE * 0.045, w: BASE * 0.14, h: Math.max(3, BASE * 0.006), delay: 0.55 });
+    if (SPEC.bg.style !== 'neon') {
+      deco.push({ type: 'bar', x: W / 2, y: y + fit.h + BASE * 0.045, w: BASE * 0.14, h: Math.max(3, BASE * 0.006), delay: 0.55 });
+    }
   }
 
   else if (s.kind === 'text') {
-    const head = isTerm ? '> ' + s.heading : upperIf(s.heading);
+    const hpe = parseEm(s.heading);
+    const hEm = isTerm ? shiftSet(hpe.em, 1) : hpe.em;
+    const head = isTerm ? '> ' + hpe.plain : upperIf(hpe.plain);
     const hFit = addFitted(head, {
-      maxW, maxH: H * 0.24, maxPx: BASE * (F.title_case === 'upper' ? 0.07 : 0.088),
-      font: (px) => fontStr('display', px), lh: 1.12, y0: 0, align: 'center',
+      maxW: maxW - (isTerm ? BASE * 0.04 : 0),
+      maxH: H * 0.24, maxPx: BASE * (F.title_case === 'upper' ? 0.07 : 0.088),
+      font: (px) => fontStr('display', px), lh: 1.12, y0: 0, align: 'center', em: hEm,
       blk: { reveal: revealOf, role: 'display', color: P.ink, delay: 0.1, glow: SPEC.bg.style === 'neon' },
     });
     let total = hFit.fit.h;
-    let bFit = null;
+    let bFit = null, bpe = null;
     if (s.body) {
-      bFit = fitBlock(x2, s.body, {
+      bpe = parseEm(s.body);
+      bFit = fitBlock(x2, bpe.plain, {
         maxW: maxW * 0.92, maxH: H * 0.30, maxPx: clamp(BASE * 0.044, 15, 46),
         font: (px) => fontStr('body', px), lh: 1.5,
       });
       total += BASE * 0.05 + bFit.h;
     }
     let y = H * 0.45 - total / 2;
-    hFit.b.y0 = y; hFit.b.tokens = toTokens(hFit.fit, W / 2, y, 'center');
+    hFit.b.y0 = y; hFit.b.tokens = toTokens(hFit.fit, W / 2, y, 'center', hEm);
     deco.push({ type: 'bar', x: W / 2, y: y + hFit.fit.h + BASE * 0.028, w: BASE * 0.10, h: Math.max(2, BASE * 0.004), delay: 0.4 });
     if (bFit) {
       const by = y + hFit.fit.h + BASE * 0.058;
       blocks.push(block({
         reveal: 'line', role: 'body', color: P.dim, px: bFit.px, lh: bFit.lh, fit: bFit,
-        tokens: toTokens(bFit, W / 2, by, 'center'),
+        tokens: toTokens(bFit, W / 2, by, 'center', bpe.em),
         linesText: bFit.lines.map(L => L.words.map(w => w.t).join(' ')),
         lineWidths: bFit.lines.map(L => L.width),
         y0: by, align: 'center', delay: 0.5,
@@ -275,7 +306,8 @@ function buildSlideLayout(s, idx) {
   }
 
   else if (s.kind === 'quote') {
-    const qFit = fitBlock(x2, s.text, {
+    const qpe = parseEm(s.text);
+    const qFit = fitBlock(x2, qpe.plain, {
       maxW: maxW * 0.9, maxH: H * 0.34, maxPx: BASE * 0.075,
       font: (px) => fontStr('display', px, { i: !!F.display_italic }), lh: 1.28,
     });
@@ -285,7 +317,7 @@ function buildSlideLayout(s, idx) {
     deco.push({ type: 'quoteMark', x: W / 2 - qFit.lines[0].width / 2 - BASE * 0.01, y: y - BASE * 0.015, px: BASE * 0.16, delay: 0 });
     blocks.push(block({
       reveal: 'word', role: 'display', color: P.ink, px: qFit.px, lh: qFit.lh, italic: !!F.display_italic,
-      tokens: toTokens(qFit, W / 2, y, 'center'), y0: y, align: 'center', delay: 0.25,
+      tokens: toTokens(qFit, W / 2, y, 'center', qpe.em), y0: y, align: 'center', delay: 0.25,
       linesText: qFit.lines.map(L => L.words.map(w => w.t).join(' ')), lineWidths: qFit.lines.map(L => L.width),
     }));
     if (s.attribution) {
@@ -305,15 +337,18 @@ function buildSlideLayout(s, idx) {
     let hH = 0;
     const iPx = clamp(BASE * 0.043, 15, 44);
     if (s.heading) {
-      const head = isTerm ? '> ' + s.heading : upperIf(s.heading);
+      const hpe = parseEm(s.heading);
+      const hEm = isTerm ? shiftSet(hpe.em, 1) : hpe.em;
+      const head = isTerm ? '> ' + hpe.plain : upperIf(hpe.plain);
       const hFit = fitBlock(x2, head, {
-        maxW, maxH: H * 0.16, maxPx: BASE * (F.title_case === 'upper' ? 0.058 : 0.07),
+        maxW: maxW - (isTerm ? BASE * 0.04 : 0),
+        maxH: H * 0.16, maxPx: BASE * (F.title_case === 'upper' ? 0.058 : 0.07),
         font: (px) => fontStr('display', px), lh: 1.1,
       });
       hH = hFit.h;
       blocks.push(block({
         reveal: revealOf, role: 'display', color: P.ink, px: hFit.px, lh: hFit.lh,
-        tokens: toTokens(hFit, m.x, y, 'left'), y0: y, x: m.x, align: 'left', delay: 0.08,
+        tokens: toTokens(hFit, m.x, y, 'left', hEm), y0: y, x: m.x, align: 'left', delay: 0.08,
         linesText: hFit.lines.map(L => L.words.map(w => w.t).join(' ')), lineWidths: hFit.lines.map(L => L.width),
         glow: SPEC.bg.style === 'neon',
       }));
@@ -322,7 +357,8 @@ function buildSlideLayout(s, idx) {
     const itemX = m.x + badgeR * 2.4;
     const itemMaxW = W - itemX - m.x;
     const gaps = BASE * 0.032;
-    const fits = items.map(it => fitBlock(x2, it, {
+    const ipes = items.map(it => parseEm(it));
+    const fits = ipes.map(pe => fitBlock(x2, pe.plain, {
       maxW: itemMaxW, maxH: iPx * 3.4, maxPx: iPx, minPx: 12,
       font: (px) => fontStr('body', px, { w: 500 }), lh: 1.32,
     }));
@@ -333,7 +369,7 @@ function buildSlideLayout(s, idx) {
       deco.push({ type: 'badge', n: k + 1, x: m.x + badgeR, y: iy + f.px * 0.62, r: badgeR, px: f.px, delay });
       blocks.push(block({
         reveal: 'item', role: 'body', color: P.ink, px: f.px, lh: f.lh,
-        tokens: toTokens(f, itemX, iy, 'left'), y0: iy, x: itemX, align: 'left', delay,
+        tokens: toTokens(f, itemX, iy, 'left', ipes[k].em), y0: iy, x: itemX, align: 'left', delay,
         linesText: f.lines.map(L => L.words.map(w => w.t).join(' ')), lineWidths: f.lines.map(L => L.width),
       }));
       iy += f.h + gaps;
@@ -388,7 +424,7 @@ function buildSlideLayout(s, idx) {
     if (s.heading) {
       const hPx = clamp(BASE * 0.036, 15, 40);
       x2.letterSpacing = (hPx * 0.22) + 'px'; x2.font = fontStr('body', hPx, { w: 600 });
-      const ht = upperIf(s.heading);
+      const ht = upperIf(parseEm(s.heading).plain);
       blocks.push(block({
         reveal: 'tracking', role: 'body', color: '#ffffff', px: hPx, lh: 1.2,
         linesText: [ht], lineWidths: [x2.measureText(ht).width],
@@ -396,21 +432,22 @@ function buildSlideLayout(s, idx) {
       }));
     }
     if (s.caption) {
-      const cFit = fitBlock(x2, s.caption, {
+      const cpe = parseEm(s.caption);
+      const cFit = fitBlock(x2, cpe.plain, {
         maxW: maxW * 0.9, maxH: H * 0.18, maxPx: clamp(BASE * 0.045, 15, 44),
         font: (px) => fontStr('display', px), lh: 1.3,
       });
       const cy = H - m.bot - cFit.h;
       blocks.push(block({
         reveal: 'word', role: 'display', color: '#ffffff', px: cFit.px, lh: cFit.lh,
-        tokens: toTokens(cFit, W / 2, cy, 'center'), y0: cy, align: 'center', delay: 0.45, shadow: true,
+        tokens: toTokens(cFit, W / 2, cy, 'center', cpe.em), y0: cy, align: 'center', delay: 0.45, shadow: true,
         linesText: cFit.lines.map(L => L.words.map(w => w.t).join(' ')), lineWidths: cFit.lines.map(L => L.width),
       }));
     }
   }
 
   else if (s.kind === 'outro') {
-    const main = s.text || BRAND || 'thanks for watching';
+    const main = parseEm(s.text || BRAND || 'thanks for watching').plain;
     const fit = fitBlock(x2, upperIf(main), {
       maxW: maxW * 0.94, maxH: H * 0.26, maxPx: BASE * (F.title_case === 'upper' ? 0.115 : 0.15),
       font: (px) => fontStr('display', px), lh: 1.1, tracking: 0.015,
@@ -540,7 +577,6 @@ function drawBlock(x2, b, tL) {
   /* word / line / item reveals share token drawing */
   x2.letterSpacing = ((b.tracking || 0) * b.px) + 'px';
   x2.font = fontOf();
-  x2.fillStyle = b.color;
   const perLine = b.reveal === 'line' || b.reveal === 'item';
   const dy0 = b.reveal === 'item' ? b.px * 0.0 : b.px * 0.45;
   const dx0 = b.reveal === 'item' ? b.px * 0.9 : 0;
@@ -551,6 +587,7 @@ function drawBlock(x2, b, tL) {
     if (p <= 0) return;
     const e = eQuint(p);
     x2.globalAlpha = e;
+    x2.fillStyle = tok.em ? P.accent : b.color;
     const yy = tok.y + (1 - e) * dy0;
     const xx = tok.x + (1 - e) * dx0;
     if (b.glow) drawGlowText(x2, tok.t, xx, yy, b.px);
@@ -667,6 +704,31 @@ function initBg() {
         ax: r.u(0.28, 0.46), ay: r.u(0.24, 0.42),
       });
     }
+    st.dust = [];
+    for (let i = 0; i < 42; i++) {
+      st.dust.push({
+        x: r.f(), y: r.f(), s: r.u(0.8, 2.2),
+        fx: r.u(0.01, 0.04), fy: r.u(0.008, 0.03),
+        px: r.u(0, TAU), py: r.u(0, TAU), tw: r.u(0.3, 1.2), ph: r.u(0, TAU),
+      });
+    }
+  } else if (BG.style === 'ribbon') {
+    const n = BG.ribbons || 4;
+    st.ribbons = [];
+    for (let i = 0; i < n; i++) {
+      st.ribbons.push({
+        color: r.pick([P.accent, P.accent2, P.bg2, P.accent]),
+        y: r.u(0.12, 0.88), amp: r.u(0.03, 0.09),
+        freq: r.u(0.8, 1.8), speed: r.u(0.08, 0.22) * (BG.flow || 0.6) * TAU,
+        ph: r.u(0, TAU), w: r.u(0.035, 0.10), a: r.u(0.08, 0.16),
+      });
+    }
+  } else if (BG.style === 'mono') {
+    const n = BG.marks || 18;
+    st.marks = [];
+    for (let i = 0; i < n; i++) {
+      st.marks.push({ x: r.f(), y: r.f(), s: r.u(0.008, 0.016) });
+    }
   } else if (BG.style === 'constellation') {
     const n = BG.stars || 140;
     st.stars = [];
@@ -711,7 +773,7 @@ function drawBg(t, idx, idxT) {
   ctx.save();
   const style = BG.style;
 
-  if (style === 'paper' || style === 'bauhaus') {
+  if (style === 'paper' || style === 'bauhaus' || style === 'mono') {
     ctx.fillStyle = P.bg; ctx.fillRect(0, 0, W, H);
     const g = ctx.createRadialGradient(W / 2, H * 0.4, 0, W / 2, H * 0.4, Math.max(W, H) * 0.8);
     g.addColorStop(0, rgba(P.bg2, 0)); g.addColorStop(1, rgba(P.bg2, 0.55));
@@ -735,6 +797,65 @@ function drawBg(t, idx, idxT) {
       ctx.beginPath(); ctx.arc(cx, cy, rad, 0, TAU); ctx.fill();
     }
     ctx.globalCompositeOperation = 'source-over';
+    for (const d of bgState.dust) {
+      const dx = ((d.x + Math.sin(t * d.fx * TAU + d.px) * 0.05) % 1 + 1) % 1 * W;
+      const dy = ((d.y + Math.sin(t * d.fy * TAU + d.py) * 0.05) % 1 + 1) % 1 * H;
+      ctx.globalAlpha = 0.10 + 0.22 * Math.pow(Math.sin(t * d.tw + d.ph) * 0.5 + 0.5, 2);
+      ctx.fillStyle = P.ink;
+      ctx.beginPath(); ctx.arc(dx, dy, d.s, 0, TAU); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  else if (style === 'ribbon') {
+    ctx.globalCompositeOperation = 'lighter';
+    const step = Math.max(18, W / 48);
+    for (const rb of bgState.ribbons) {
+      const yAt = (x) => H * (rb.y + rb.amp * Math.sin(x / W * rb.freq * TAU + t * rb.speed + rb.ph)
+        + rb.amp * 0.4 * Math.sin(x / W * rb.freq * 2.7 * TAU - t * rb.speed * 0.6 + rb.ph * 2));
+      const bw = BASE * rb.w;
+      ctx.beginPath();
+      ctx.moveTo(-step, yAt(-step));
+      for (let x = 0; x <= W + step; x += step) ctx.lineTo(x, yAt(x));
+      for (let x = W + step; x >= -step; x -= step) ctx.lineTo(x, yAt(x) + bw);
+      ctx.closePath();
+      ctx.fillStyle = rgba(rb.color, rb.a);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-step, yAt(-step));
+      for (let x = 0; x <= W + step; x += step) ctx.lineTo(x, yAt(x));
+      ctx.strokeStyle = rgba(rb.color, rb.a * 2.2);
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  else if (style === 'mono') {
+    ctx.strokeStyle = rgba(P.ink, 0.07); ctx.lineWidth = 1.4;
+    for (const mk of bgState.marks) {
+      const s = BASE * mk.s, mx = mk.x * W, my = mk.y * H;
+      ctx.beginPath();
+      ctx.moveTo(mx - s, my); ctx.lineTo(mx + s, my);
+      ctx.moveTo(mx, my - s); ctx.lineTo(mx, my + s);
+      ctx.stroke();
+    }
+    ctx.fillStyle = P.accent;
+    ctx.fillRect(0, 0, Math.max(4, BASE * 0.014), H);
+    if (idx !== undefined) {
+      const num = String(idx + 1).padStart(2, '0');
+      ctx.font = fontStr('display', BASE * 0.46);
+      ctx.letterSpacing = '0px';
+      ctx.lineWidth = Math.max(1.5, BASE * 0.0022);
+      ctx.strokeStyle = rgba(P.ink, 0.10 * clamp(idxT / 0.6));
+      const w = ctx.measureText(num).width;
+      ctx.strokeText(num, W - w - BASE * 0.05, BASE * 0.42);
+      const counter = num + ' / ' + String(SLIDES.length).padStart(2, '0');
+      ctx.font = fontStr('body', clamp(BASE * 0.019, 11, 22), { w: 600 });
+      ctx.letterSpacing = '3px';
+      ctx.fillStyle = rgba(P.ink, 0.55);
+      ctx.fillText(counter, BASE * 0.05, BASE * 0.055);
+    }
   }
 
   else if (style === 'constellation') {

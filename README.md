@@ -29,12 +29,13 @@ python3 -m slidesmith record out/aurora-7.html
 More:
 
 ```bash
-python3 -m slidesmith themes                  # the six visual engines
+python3 -m slidesmith themes                  # the eight visual engines
 python3 -m slidesmith packs                   # bundled content packs
 python3 -m slidesmith demo                    # one deck per theme (out/demo/)
 python3 -m slidesmith batch --pack quotes --count 5 --record
 python3 -m slidesmith generate --content my_deck.json --brand "MyBrand"
 python3 -m slidesmith render --spec out/aurora-7.spec.json   # re-render exactly
+python3 -m slidesmith gallery --dir out/demo  # browsable index.html of a folder
 ```
 
 ## Your own content
@@ -66,15 +67,22 @@ self-contained) and get a seeded Ken Burns move. `brand` draws a small in-media
 wordmark on every slide and renders LARGE on the outro — nothing relies on
 captions.
 
-## The six themes
+**Emphasis**: wrap key words in asterisks — `"Roles load *context you didn't
+have to type*."` — and they render in the accent color across titles, headings,
+body copy, quotes, list items and captions. Punctuation can sit on either side
+of the markers.
+
+## The eight themes
 
 | theme | look |
 |---|---|
-| `aurora` | drifting gradient light, serif elegance |
+| `aurora` | drifting gradient light + dust, serif elegance |
 | `editorial` | warm paper stock, ghost numerals, magazine serif |
 | `neon` | synthwave grid + sun, glowing type, glitch cuts |
 | `bauhaus` | flat geometry, hard shadows, poster type |
 | `constellation` | star field with linked threads |
+| `ribbon` | luminous bands flowing through dusk |
+| `mono` | brutalist grotesk, stark grid, one accent, outlined numerals |
 | `terminal` | CRT phosphor, typed reveals, scanlines |
 
 A theme fixes the family; the seed picks everything inside it — palette (with a
@@ -129,8 +137,9 @@ deterministic, and `__DURATION__` lets recorders auto-size the capture.
 ## Tests
 
 ```bash
-python3 -m pytest tests/   # 32 tests: prng parity, palette contrast floors,
-                           # spec determinism, packs, HTML self-containment, CLI
+python3 -m pytest tests/   # 35 tests: prng parity, palette contrast floors,
+                           # spec determinism, packs, theme registry integrity,
+                           # HTML self-containment, CLI + gallery
 ```
 
 MIT — see [LICENSE](LICENSE).

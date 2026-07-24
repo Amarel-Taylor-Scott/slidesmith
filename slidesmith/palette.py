@@ -166,12 +166,29 @@ def phosphor_dark(rng: Rng, opts: dict) -> dict:
     )
 
 
+def mono_light(rng: Rng, opts: dict) -> dict:
+    """Near-neutral gallery white, near-black ink, one vivid accent (mono)."""
+    h = rng.uniform(0, 360)
+    bg = hsl_hex(h, rng.uniform(0.02, 0.07), rng.uniform(0.94, 0.965))
+    bg2 = hsl_hex(h, rng.uniform(0.02, 0.07), rng.uniform(0.88, 0.91))
+    a_h = rng.choice([rng.uniform(2, 18), rng.uniform(210, 240), rng.uniform(150, 170),
+                      rng.uniform(268, 292), rng.uniform(330, 350)])
+    return _finish(
+        bg, bg2,
+        (h, 0.06, 0.10),
+        (a_h, rng.uniform(0.82, 1.0), rng.uniform(0.44, 0.54)),
+        (a_h + rng.uniform(160, 200), rng.uniform(0.55, 0.75), rng.uniform(0.36, 0.48)),
+        "light",
+    )
+
+
 RECIPES = {
     "jewel_dark": jewel_dark,
     "paper_light": paper_light,
     "neon_dark": neon_dark,
     "primary_light": primary_light,
     "phosphor_dark": phosphor_dark,
+    "mono_light": mono_light,
 }
 
 

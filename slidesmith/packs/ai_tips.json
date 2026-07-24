@@ -2,16 +2,16 @@
   "name": "ai_tips",
   "topic": "practical AI prompting tips",
   "hooks": [
-    {"kind": "title", "text": "5 prompting mistakes killing your outputs", "kicker": "stop doing these"},
+    {"kind": "title", "text": "5 prompting mistakes *killing* your outputs", "kicker": "stop doing these"},
     {"kind": "title", "text": "Prompt like the top 1%", "kicker": "AI essentials"},
     {"kind": "title", "text": "Your AI is only as good as your ask", "kicker": "prompting 101"},
     {"kind": "title", "text": "Small prompt changes, huge output gains", "kicker": "field notes"}
   ],
   "items": [
     {"kind": "text", "heading": "Give it a role",
-     "body": "“You are a senior tax accountant” beats “help me with taxes” every single time. Roles load context you didn't have to type."},
-    {"kind": "text", "heading": "Show, don't describe",
-     "body": "One good example of the output you want outperforms three paragraphs describing it."},
+     "body": "“You are a senior tax accountant” beats “help me with taxes” every single time. Roles load *context you didn't have to type*."},
+    {"kind": "text", "heading": "Show, *don't describe*",
+     "body": "One good example of the output you want outperforms *three paragraphs* describing it."},
     {"kind": "text", "heading": "Constrain the format",
      "body": "Ask for a table, a checklist, or exactly three options. Structure in, structure out."},
     {"kind": "text", "heading": "Iterate, don't restart",
