@@ -1,0 +1,23 @@
+{
+  "name": "quotes",
+  "topic": "craft and creativity, from the source",
+  "hooks": [
+    {"kind": "title", "text": "Words to build by", "kicker": "on craft"},
+    {"kind": "title", "text": "What the masters knew", "kicker": "timeless"},
+    {"kind": "title", "text": "Read this before you quit today", "kicker": "keep going"}
+  ],
+  "items": [
+    {"kind": "quote", "text": "Simplicity is the ultimate sophistication.", "attribution": "Leonardo da Vinci"},
+    {"kind": "quote", "text": "It is not that we have a short time to live, but that we waste a lot of it.", "attribution": "Seneca"},
+    {"kind": "quote", "text": "We are what we repeatedly do. Excellence, then, is not an act, but a habit.", "attribution": "Will Durant, on Aristotle"},
+    {"kind": "quote", "text": "Whatever you can do, or dream you can, begin it. Boldness has genius, power and magic in it.", "attribution": "attributed to Goethe"},
+    {"kind": "quote", "text": "I am still learning.", "attribution": "Michelangelo, at 87"},
+    {"kind": "quote", "text": "Inspiration exists, but it has to find you working.", "attribution": "Pablo Picasso"},
+    {"kind": "quote", "text": "Perfection is achieved not when there is nothing more to add, but when there is nothing left to take away.", "attribution": "Antoine de Saint-Exupéry"}
+  ],
+  "stats": [],
+  "outros": [
+    {"kind": "outro", "text": "keep making", "cta": "follow for daily fuel"},
+    {"kind": "outro", "cta": "save the one you needed"}
+  ]
+}

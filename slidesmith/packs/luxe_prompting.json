@@ -1,0 +1,30 @@
+{
+  "name": "luxe_prompting",
+  "topic": "LuxePrompting image-prompt craft",
+  "brand": "LuxePrompting",
+  "hooks": [
+    {"kind": "title", "text": "Image prompts that look expensive", "kicker": "luxe prompting"},
+    {"kind": "title", "text": "The anatomy of a luxury AI image", "kicker": "prompt craft"},
+    {"kind": "title", "text": "Why your AI images look cheap", "kicker": "fix this today"}
+  ],
+  "items": [
+    {"kind": "text", "heading": "Light is the luxury",
+     "body": "Name the light source before the subject: golden hour rim light, soft window light, candlelit interior. Lighting sells the frame."},
+    {"kind": "text", "heading": "One material, described well",
+     "body": "“Brushed brass, fingerprint-free, softly reflecting a warm interior” beats a list of ten materials fighting for attention."},
+    {"kind": "text", "heading": "Shoot it like a magazine",
+     "body": "Borrow editorial language: 85mm portrait, shallow depth of field, negative space for type. The model knows what a cover looks like."},
+    {"kind": "list", "heading": "The luxe prompt stack",
+     "items": ["Subject in one clause", "Light source and mood", "Material and texture detail", "Camera and composition", "Color palette, two or three words"]},
+    {"kind": "list", "heading": "Words that cheapen a frame",
+     "items": ["“Ultra realistic 8k HDR”", "Ten adjectives on one noun", "Three competing styles", "No stated light source"]},
+    {"kind": "quote", "text": "Elegance is refusal.", "attribution": "Coco Chanel"}
+  ],
+  "stats": [
+    {"kind": "stat", "value": 3, "label": "elements per frame — subject, light, texture. Then stop."}
+  ],
+  "outros": [
+    {"kind": "outro", "cta": "follow for daily prompt recipes"},
+    {"kind": "outro", "cta": "save this stack for your next render"}
+  ]
+}

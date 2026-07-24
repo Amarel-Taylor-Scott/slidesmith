@@ -1,0 +1,28 @@
+{
+  "name": "demo",
+  "topic": "slidesmith showcase (every slide kind)",
+  "hooks": [
+    {"kind": "title", "text": "Slides that direct themselves", "kicker": "slidesmith"},
+    {"kind": "title", "text": "One seed, one film", "kicker": "generative decks"},
+    {"kind": "title", "text": "Type in motion", "kicker": "canvas first"}
+  ],
+  "items": [
+    {"kind": "text", "heading": "Every seed is a new design",
+     "body": "Palette, typography, motion and music are all derived from one number. Re-roll it and the whole deck changes character."},
+    {"kind": "list", "heading": "What gets generated",
+     "items": ["A legible seeded palette", "A display and body type pairing", "Transitions that never repeat back-to-back", "A soundtrack in a seeded key and tempo"]},
+    {"kind": "quote", "text": "Style is knowing what to leave out, then leaving it out on time.",
+     "attribution": "the slidesmith manifesto"},
+    {"kind": "text", "heading": "Plays anywhere",
+     "body": "It is one HTML file. A browser is the player. A recorder turns the same file into a social-ready video."},
+    {"kind": "list", "heading": "Built for the feed",
+     "items": ["Portrait, square or landscape", "Safe margins for platform chrome", "Text drawn in-canvas, so it survives capture"]}
+  ],
+  "stats": [
+    {"kind": "stat", "value": 4294967296, "label": "possible seeds per theme"},
+    {"kind": "stat", "value": 100, "suffix": "%", "label": "of pixels drawn on one canvas"}
+  ],
+  "outros": [
+    {"kind": "outro", "text": "slidesmith", "cta": "seed it · render it · post it"}
+  ]
+}

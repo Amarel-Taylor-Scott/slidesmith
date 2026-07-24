@@ -1,0 +1,55 @@
+import pytest
+
+from slidesmith.content import auto_deck, list_packs, load_pack, validate_deck
+from slidesmith.prng import Rng
+
+GOOD = {
+    "title": "T",
+    "slides": [
+        {"kind": "title", "text": "Hello"},
+        {"kind": "text", "heading": "H", "body": "B"},
+        {"kind": "list", "items": ["a", "b"]},
+        {"kind": "quote", "text": "Q", "attribution": "A"},
+        {"kind": "stat", "value": 42, "suffix": "%", "label": "L"},
+        {"kind": "outro", "cta": "follow"},
+    ],
+}
+
+
+def test_valid_deck_passes():
+    assert validate_deck(GOOD) == []
+
+
+def test_bad_decks_are_caught():
+    assert validate_deck({"title": "x", "slides": [{"kind": "nope"}]})
+    assert validate_deck({"title": "x", "slides": [{"kind": "text"}]})          # missing heading
+    assert validate_deck({"title": "x", "slides": [{"kind": "title", "text": "t", "zzz": 1}]})
+    assert validate_deck({"title": "x", "slides": [{"kind": "list", "items": []}]})
+    assert validate_deck({"title": "x", "slides": [{"kind": "list", "items": list("abcdefgh")}]})
+    assert validate_deck({"title": "x", "slides": [{"kind": "stat", "value": "9", "label": "l"}]})
+    assert validate_deck({"title": "", "slides": [{"kind": "outro"}]})
+    assert validate_deck({"title": "x", "slides": []})
+
+
+def test_builtin_packs_load_and_assemble():
+    packs = list_packs()
+    assert {"demo", "ai_tips", "luxe_prompting", "quotes"} <= set(packs)
+    for name in packs:
+        pack = load_pack(name)
+        for seed in range(6):
+            deck = auto_deck(pack, Rng(seed), items=4)
+            assert validate_deck(deck) == [], (name, seed)
+            assert deck["slides"][0]["kind"] == "title"
+            assert deck["slides"][-1]["kind"] == "outro"
+
+
+def test_auto_deck_brand_override():
+    deck = auto_deck(load_pack("demo"), Rng(1), brand="MyBrand")
+    assert deck["brand"] == "MyBrand"
+    branded = auto_deck(load_pack("luxe_prompting"), Rng(1))
+    assert branded["brand"] == "LuxePrompting"
+
+
+def test_unknown_pack_raises():
+    with pytest.raises(FileNotFoundError):
+        load_pack("does_not_exist")

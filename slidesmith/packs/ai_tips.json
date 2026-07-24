@@ -1,0 +1,36 @@
+{
+  "name": "ai_tips",
+  "topic": "practical AI prompting tips",
+  "hooks": [
+    {"kind": "title", "text": "5 prompting mistakes killing your outputs", "kicker": "stop doing these"},
+    {"kind": "title", "text": "Prompt like the top 1%", "kicker": "AI essentials"},
+    {"kind": "title", "text": "Your AI is only as good as your ask", "kicker": "prompting 101"},
+    {"kind": "title", "text": "Small prompt changes, huge output gains", "kicker": "field notes"}
+  ],
+  "items": [
+    {"kind": "text", "heading": "Give it a role",
+     "body": "“You are a senior tax accountant” beats “help me with taxes” every single time. Roles load context you didn't have to type."},
+    {"kind": "text", "heading": "Show, don't describe",
+     "body": "One good example of the output you want outperforms three paragraphs describing it."},
+    {"kind": "text", "heading": "Constrain the format",
+     "body": "Ask for a table, a checklist, or exactly three options. Structure in, structure out."},
+    {"kind": "text", "heading": "Iterate, don't restart",
+     "body": "Your second message matters more than your first. Point at what's wrong and ask for a revision."},
+    {"kind": "text", "heading": "Ask for the reasoning",
+     "body": "“Explain your choice, then answer” exposes weak logic before you build on it."},
+    {"kind": "list", "heading": "The 4-part prompt",
+     "items": ["Role — who the AI should be", "Task — what you actually want", "Context — what it needs to know", "Format — how the answer should look"]},
+    {"kind": "list", "heading": "Signs your prompt is too vague",
+     "items": ["The answer could fit any question", "You got a listicle you didn't ask for", "It hedged instead of choosing", "You're re-explaining in message three"]},
+    {"kind": "quote", "text": "The quality of your questions determines the quality of your answers.",
+     "attribution": "every great prompter, eventually"}
+  ],
+  "stats": [
+    {"kind": "stat", "value": 10, "suffix": "x", "label": "output quality from one good example in the prompt"},
+    {"kind": "stat", "value": 80, "suffix": "%", "label": "of bad outputs trace back to a vague ask"}
+  ],
+  "outros": [
+    {"kind": "outro", "cta": "follow for daily AI tips"},
+    {"kind": "outro", "cta": "save this for your next prompt"}
+  ]
+}
