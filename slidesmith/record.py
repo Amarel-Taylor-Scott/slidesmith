@@ -223,6 +223,8 @@ def record_av(pw, args, w, h, base, seconds):
                                    chunks=chunks, console_errors=console_errors)
     if seconds is None:
         seconds = (page.evaluate("window.__DURATION__ || 20") or 20) + 0.3
+    page.evaluate("window.__start && window.__start()")
+    page.wait_for_timeout(350)  # start() builds the audio graph — the tap needs it before capture
     ms = int(seconds * 1000)
     ok = page.evaluate(f"window.__startCapture({args.fps}, {ms}, {args.bitrate})")
     if not ok:
@@ -296,7 +298,7 @@ def record_frames(pw, args, w, h, base, seconds, outdir):
     aud_mp4 = Path(f"{base}-audpass.mp4")
     ok, err = transcode(ff, aud_webm_path, aud_mp4, 15)
     if not ok:
-        print("  ⚠ audio pass transcode failed — shipping video-only")
+        print(f"  ⚠ audio pass transcode failed ({err.strip().splitlines()[-1] if err else '?'}) — shipping video-only")
         shutil.move(video_only, final)
     else:
         r = subprocess.run(
@@ -305,7 +307,7 @@ def record_frames(pw, args, w, h, base, seconds, outdir):
              "-movflags", "+faststart", "-shortest", str(final)],
             capture_output=True, text=True)
         if r.returncode != 0:
-            print("  ⚠ mux failed — shipping video-only")
+            print(f"  ⚠ mux failed ({r.stderr.strip().splitlines()[-1] if r.stderr else '?'}) — shipping video-only")
             shutil.move(video_only, final)
         else:
             video_only.unlink()
