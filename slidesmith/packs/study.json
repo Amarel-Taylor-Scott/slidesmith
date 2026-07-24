@@ -1,0 +1,30 @@
+{
+  "name": "study",
+  "topic": "evidence-based studying (exams, SAT, certifications)",
+  "hooks": [
+    {"kind": "title", "text": "Study *half* the time, remember twice as much", "kicker": "evidence-based"},
+    {"kind": "title", "text": "Re-reading feels good and does *nothing*", "kicker": "study smarter"},
+    {"kind": "title", "text": "The system top scorers actually use", "kicker": "exam prep"}
+  ],
+  "items": [
+    {"kind": "text", "heading": "Test yourself before you're ready",
+     "body": "*Active recall* — closing the book and retrieving — beats re-reading in study after study. The struggle is the signal of learning."},
+    {"kind": "text", "heading": "Space it out",
+     "body": "Five 30-minute sessions across a week crush one 3-hour cram. *Spacing* forces retrieval right as you start to forget."},
+    {"kind": "list", "heading": "The session recipe",
+     "items": ["25 focused minutes, phone in *another room*", "Recall from memory first", "Check, correct, flag the misses", "Five-minute break, then repeat"]},
+    {"kind": "text", "heading": "Interleave your practice",
+     "body": "Mix problem *types* within one session. Blocked practice feels smoother — mixed practice transfers to the real exam."},
+    {"kind": "list", "heading": "The week before test day",
+     "items": ["Full-length timed practice at the *real hour*", "Review the error log, not the whole book", "Sleep — memory consolidates overnight", "Warm up with one easy problem before you walk in"]},
+    {"kind": "quote", "text": "Tell me and I forget. Teach me and I remember. Involve me and I learn.",
+     "attribution": "attributed to Benjamin Franklin"}
+  ],
+  "stats": [
+    {"kind": "stat", "value": 50, "suffix": "%", "label": "more retained after a week when self-testing replaces re-reading"}
+  ],
+  "outros": [
+    {"kind": "outro", "text": "learn it once", "cta": "save this study system"},
+    {"kind": "outro", "cta": "follow for study tactics that work"}
+  ]
+}

@@ -41,7 +41,7 @@ python3 -m slidesmith gallery --dir out/demo  # browsable index.html of a folder
 ## Your own content
 
 A deck is a small JSON file; slide kinds: `title`, `text`, `quote`, `list`,
-`stat`, `image`, `outro`.
+`stat`, `image`, `chart`, `outro`.
 
 ```json
 {
@@ -66,6 +66,20 @@ A deck is a small JSON file; slide kinds: `title`, `text`, `quote`, `list`,
 self-contained) and get a seeded Ken Burns move. `brand` draws a small in-media
 wordmark on every slide and renders LARGE on the outro — nothing relies on
 captions.
+
+**Ticker chart replay** — the `chart` slide animates a market-style replay:
+progressive line (or candlestick) reveal inside a panel, a live price counter,
+a ▲/▼ change chip, hi/lo axis labels.
+
+```json
+{"kind": "chart", "label": "Trends look *obvious* after the fact"}
+{"kind": "chart", "series": [102.4, 103.1, ...], "symbol": "SPY", "candles": true,
+ "label": "Q3 replay", "prefix": "$"}
+```
+
+Omit `series` and a seeded random walk is generated — honestly stamped
+**SIMULATED** on the panel (symbol defaults to `SIM`); pass a real `series` to
+replay actual data. `prefix` defaults to `$` (set `""` for unitless).
 
 **From a folder of photos** — carousel-style recap decks without writing JSON:
 
@@ -99,6 +113,20 @@ of the markers.
 A theme fixes the family; the seed picks everything inside it — palette (with a
 hard WCAG-contrast floor for text), fonts, background parameters, transition
 sequence, motion timing, and the soundtrack (key, mode, tempo, pattern).
+
+## Bundled packs (10 niches)
+
+`ai_tips`, `luxe_prompting` (branded), `quotes`, `stock_trading` (with chart
+replays; outros carry "education · not financial advice"), `planting`, `study`
+(exam/SAT prep), `language`, `sleep`, `calisthenics`, `demo`. Every pack is a
+content *pool* — hooks, items, stats, outros — so one pack yields endless
+distinct decks. Pair with any theme:
+
+```bash
+python3 -m slidesmith generate --pack stock_trading --theme mono
+python3 -m slidesmith generate --pack planting --theme editorial
+python3 -m slidesmith generate --pack study --theme constellation
+```
 
 ## Recording
 

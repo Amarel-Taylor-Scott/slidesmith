@@ -1,0 +1,28 @@
+{
+  "name": "sleep",
+  "topic": "sleep quality protocol",
+  "hooks": [
+    {"kind": "title", "text": "Fix your sleep in *one week*", "kicker": "sleep protocol"},
+    {"kind": "title", "text": "Why you're tired at 3pm every day", "kicker": "sleep science"},
+    {"kind": "title", "text": "Better sleep is a *schedule*, not a hack", "kicker": "rest well"}
+  ],
+  "items": [
+    {"kind": "text", "heading": "Same wake time, every day",
+     "body": "Your circadian clock sets by the *morning anchor*. Fix the wake time — weekends too — and bedtime starts fixing itself."},
+    {"kind": "text", "heading": "Morning light, evening dark",
+     "body": "Ten minutes of *outdoor light* before 10am advances your clock. Bright screens at midnight push it right back."},
+    {"kind": "list", "heading": "The wind-down hour",
+     "items": ["Screens dim or off", "Room cool — around *18°C*", "Caffeine finished 8+ hours earlier", "Same cue every night: read, stretch, lights out"]},
+    {"kind": "text", "heading": "The nap rule",
+     "body": "Twenty minutes before 3pm refreshes. Ninety minutes at 6pm *steals tonight's* deep sleep."},
+    {"kind": "quote", "text": "Sleep is the best meditation.",
+     "attribution": "attributed to the Dalai Lama"}
+  ],
+  "stats": [
+    {"kind": "stat", "value": 8, "suffix": "h", "label": "the target — guard it like your most important meeting"}
+  ],
+  "outros": [
+    {"kind": "outro", "text": "protect the night", "cta": "save this sleep protocol"},
+    {"kind": "outro", "cta": "follow for better rest"}
+  ]
+}

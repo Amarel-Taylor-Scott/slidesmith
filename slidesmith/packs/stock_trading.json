@@ -1,0 +1,36 @@
+{
+  "name": "stock_trading",
+  "topic": "trading discipline & risk management",
+  "hooks": [
+    {"kind": "title", "text": "Why most traders *lose* money", "kicker": "trading truths"},
+    {"kind": "title", "text": "Trade the plan, not the *feeling*", "kicker": "discipline"},
+    {"kind": "title", "text": "Risk first. Profit second.", "kicker": "survive to compound"},
+    {"kind": "title", "text": "The market pays the *patient*", "kicker": "trading psychology"}
+  ],
+  "items": [
+    {"kind": "text", "heading": "Position size is the strategy",
+     "body": "Risk a fixed *fraction of your account* per trade — around 1% keeps a losing streak survivable. Ten losses at 1% is a drawdown; at 10% it's game over."},
+    {"kind": "text", "heading": "Your edge is boring",
+     "body": "A small statistical tilt executed *hundreds of times* beats one heroic call. Consistency is the compounding engine."},
+    {"kind": "list", "heading": "Before every entry",
+     "items": ["A defined *invalidation* — the price where you're wrong", "Position size computed from the stop distance", "Reward at least twice the risk", "A written reason you'd show a stranger"]},
+    {"kind": "list", "heading": "Signs you're gambling, not trading",
+     "items": ["No stop, just hope", "Doubling down to *get back to even*", "Sizing positions by mood", "Checking price every ninety seconds"]},
+    {"kind": "chart", "symbol": "SIM",
+     "label": "Replay the tape — trends look *obvious* only after the fact"},
+    {"kind": "chart", "symbol": "SIM", "candles": true,
+     "label": "Every candle is a *fight* between buyers and sellers"},
+    {"kind": "text", "heading": "Journal every trade",
+     "body": "Entry, exit, reason, emotion. The journal finds the *leak* your memory hides."},
+    {"kind": "quote", "text": "The market can remain irrational longer than you can remain solvent.",
+     "attribution": "attributed to John Maynard Keynes"}
+  ],
+  "stats": [
+    {"kind": "stat", "value": 1, "suffix": "%", "label": "max account risk per trade — the survival number"},
+    {"kind": "stat", "value": 2, "suffix": "R", "label": "minimum reward for every unit of risk — skip the rest"}
+  ],
+  "outros": [
+    {"kind": "outro", "text": "trade your plan", "cta": "education · not financial advice"},
+    {"kind": "outro", "cta": "education · not financial advice"}
+  ]
+}

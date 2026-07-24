@@ -1,0 +1,30 @@
+{
+  "name": "language",
+  "topic": "language learning tactics",
+  "hooks": [
+    {"kind": "title", "text": "What polyglots *actually* do", "kicker": "language learning"},
+    {"kind": "title", "text": "Stop memorizing. Start *acquiring*.", "kicker": "speak sooner"},
+    {"kind": "title", "text": "15 minutes a day beats Saturday marathons", "kicker": "consistency wins"}
+  ],
+  "items": [
+    {"kind": "text", "heading": "Input you mostly understand",
+     "body": "*Comprehensible input* — content just above your level — is the engine. Understand about 80% and the missing 20% teaches itself in context."},
+    {"kind": "text", "heading": "Speak from day one",
+     "body": "Fumbling out loud beats fluent-in-your-head. Say it wrong, get corrected, *keep the reps coming*."},
+    {"kind": "list", "heading": "The daily quarter hour",
+     "items": ["5 min spaced-repetition vocabulary", "5 min listening *at your level*", "5 min speaking or shadowing", "Zero minutes of guilt if you miss a day"]},
+    {"kind": "text", "heading": "Learn the thousand that matter",
+     "body": "The most frequent *1,000 words* cover most everyday speech. Frequency lists before textbook chapters."},
+    {"kind": "text", "heading": "Shadow native audio",
+     "body": "Play a sentence, repeat it *aloud*, imitate the rhythm and melody. Accent is a motor skill — train it like one."},
+    {"kind": "quote", "text": "To have another language is to possess a second soul.",
+     "attribution": "attributed to Charlemagne"}
+  ],
+  "stats": [
+    {"kind": "stat", "value": 1000, "label": "most-frequent words cover ~85% of everyday speech"}
+  ],
+  "outros": [
+    {"kind": "outro", "text": "say it out loud", "cta": "follow for daily language tactics"},
+    {"kind": "outro", "cta": "save this routine"}
+  ]
+}

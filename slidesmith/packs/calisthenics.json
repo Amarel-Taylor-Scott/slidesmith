@@ -1,0 +1,28 @@
+{
+  "name": "calisthenics",
+  "topic": "bodyweight training progressions",
+  "hooks": [
+    {"kind": "title", "text": "Build muscle with *zero* equipment", "kicker": "calisthenics"},
+    {"kind": "title", "text": "The gym is optional. Gravity isn't.", "kicker": "bodyweight strength"},
+    {"kind": "title", "text": "Master your *bodyweight* first", "kicker": "train anywhere"}
+  ],
+  "items": [
+    {"kind": "text", "heading": "Progress the lever, not just the reps",
+     "body": "Harder *angles* — incline to flat to decline — keep building strength long after easy reps stop working."},
+    {"kind": "list", "heading": "The no-equipment week",
+     "items": ["Push — push-up progressions", "Pull — rows under a sturdy table", "Legs — split squats and bridges", "Core — *hollow holds*", "Two rest days: growth happens there"]},
+    {"kind": "text", "heading": "Own the negative",
+     "body": "Five-second *lowering* phases build control and size — and unlock the strict rep you can't do yet."},
+    {"kind": "list", "heading": "Skill milestones, in order",
+     "items": ["60-second plank", "20 clean push-ups", "First *strict* pull-up", "30-second L-sit", "Wall handstand hold"]},
+    {"kind": "quote", "text": "The body achieves what the mind believes.",
+     "attribution": "gym proverb"}
+  ],
+  "stats": [
+    {"kind": "stat", "value": 3, "label": "sessions a week — the minimum effective dose for visible change"}
+  ],
+  "outros": [
+    {"kind": "outro", "text": "gravity is the gym", "cta": "follow for progressions"},
+    {"kind": "outro", "cta": "save this program"}
+  ]
+}

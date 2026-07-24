@@ -50,6 +50,12 @@ def test_durations_and_total():
     assert 10 < spec["duration"] < 90
 
 
+def test_chart_slide_gets_reasonable_duration():
+    spec = build_spec(GOOD, seed=4, theme="neon")
+    chart = [s for s in spec["slides"] if s["kind"] == "chart"][0]
+    assert 4.6 <= chart["dur"] <= 7.5
+
+
 def test_brand_appends_outro_when_missing():
     deck = {"title": "t", "slides": [{"kind": "title", "text": "hi"}]}
     spec = build_spec(deck, seed=5, theme="neon", brand="Brand")

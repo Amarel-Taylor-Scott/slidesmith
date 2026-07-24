@@ -446,6 +446,86 @@ function buildSlideLayout(s, idx) {
     }
   }
 
+  else if (s.kind === 'chart') {
+    const r = rngFor('chart' + idx);
+    let series = (Array.isArray(s.series) && s.series.length >= 8) ? s.series.slice() : null;
+    const synthetic = !series;
+    if (!series) {
+      series = [];
+      let v = 100 * r.u(0.5, 4);
+      const drift = r.u(-0.0015, 0.004), vol = r.u(0.012, 0.03);
+      for (let i = 0; i < 110; i++) { v *= 1 + drift + vol * (r.f() * 2 - 1); series.push(v); }
+    }
+    if (series.length > 140) {
+      const stride = Math.ceil(series.length / 140);
+      series = series.filter((_, i) => i % stride === 0 || i === s.series.length - 1);
+    }
+    let candles = null;
+    if (s.candles) {
+      candles = [];
+      const step = Math.max(1, Math.floor(series.length / 44));
+      for (let i = step; i < series.length; i += step) {
+        const o = series[i - step], c = series[i];
+        candles.push({ o, c,
+          h: Math.max(o, c) * (1 + r.u(0.001, 0.012)),
+          l: Math.min(o, c) * (1 - r.u(0.001, 0.012)) });
+      }
+    }
+    const vals = candles
+      ? candles.flatMap(k => [k.h, k.l]).concat([series[0]])
+      : series;
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    const pad = (hi - lo || 1) * 0.07;
+    lo -= pad; hi += pad;
+
+    const symbol = String(s.symbol || 'SIM').toUpperCase();
+    const prefix = s.prefix !== undefined ? String(s.prefix) : '$';
+    const symPx = clamp(BASE * 0.026, 13, 30);
+    const pricePx = Math.round(BASE * 0.082);
+    const chipPx = clamp(BASE * 0.026, 13, 28);
+    const panelW = maxW, panelH = H * 0.30;
+    let lFit = null, lpe = null;
+    if (s.label) {
+      lpe = parseEm(s.label);
+      lFit = fitBlock(x2, lpe.plain, {
+        maxW: maxW * 0.92, maxH: H * 0.12, maxPx: clamp(BASE * 0.036, 14, 38),
+        font: (px) => fontStr('body', px), lh: 1.42,
+      });
+    }
+    const g1 = BASE * 0.028, g2 = BASE * 0.02, g3 = BASE * 0.042, g4 = BASE * 0.05;
+    const total = symPx * 1.2 + g1 + pricePx * 1.05 + g2 + chipPx * 1.7 + g3 + panelH
+      + (lFit ? g4 + lFit.h : 0);
+    let y = Math.max(m.top, H * 0.46 - total / 2);
+
+    x2.letterSpacing = (symPx * 0.32) + 'px';
+    x2.font = fontStr('body', symPx, { w: 600 });
+    blocks.push(block({
+      reveal: 'tracking', role: 'body', color: P.accent, px: symPx, lh: 1.2,
+      linesText: [symbol], lineWidths: [x2.measureText(symbol).width],
+      y0: y, align: 'center', tracking: 0.32, weight: 600, delay: 0.05,
+    }));
+    const priceY = y + symPx * 1.2 + g1;
+    const chipY = priceY + pricePx * 1.05 + g2;
+    const panelY = chipY + chipPx * 1.7 + g3;
+    deco.push({
+      type: 'chart', delay: 0.12, series, candles, lo, hi, synthetic, prefix,
+      x: m.x, y: panelY, w: panelW, h: panelH,
+      priceY, chipY, pricePx, chipPx,
+      revealDur: Math.max(2.2, Math.min(3.6, s.dur * 0.52)),
+      glow: SPEC.bg.style === 'neon',
+    });
+    if (lFit) {
+      const ly = panelY + panelH + g4;
+      blocks.push(block({
+        reveal: 'line', role: 'body', color: P.dim, px: lFit.px, lh: lFit.lh,
+        tokens: toTokens(lFit, W / 2, ly, 'center', lpe.em),
+        linesText: lFit.lines.map(L => L.words.map(w => w.t).join(' ')),
+        lineWidths: lFit.lines.map(L => L.width),
+        y0: ly, align: 'center', delay: 0.55,
+      }));
+    }
+  }
+
   else if (s.kind === 'outro') {
     const main = parseEm(s.text || BRAND || 'thanks for watching').plain;
     const fit = fitBlock(x2, upperIf(main), {
@@ -612,6 +692,8 @@ function drawDeco(x2, d, tL, idx) {
     x2.font = fontStr('display', d.px, { i: !!F.display_italic });
     x2.letterSpacing = '0px';
     x2.fillText('“', d.x - d.px * 0.5, d.y);
+  } else if (d.type === 'chart') {
+    drawChart(x2, d, tL, base, e);
   } else if (d.type === 'badge') {
     const style = SPEC.bg.style;
     x2.globalAlpha = e;
@@ -641,6 +723,131 @@ function drawDeco(x2, d, tL, idx) {
     }
   }
   x2.restore();
+}
+
+function rrectPath(x2, x, y, w, h, r) {
+  x2.beginPath();
+  if (x2.roundRect) x2.roundRect(x, y, w, h, r);
+  else x2.rect(x, y, w, h);
+}
+
+function fmtPrice(v, prefix) {
+  const d = v >= 1000 ? 0 : v >= 100 ? 1 : 2;
+  return prefix + v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+
+function drawChart(x2, d, tL, base, e) {
+  const yFor = (v) => d.y + d.h * (1 - (v - d.lo) / (d.hi - d.lo));
+  const rp = smooth(clamp((base - 0.15) / d.revealDur));
+  x2.globalAlpha = e;
+
+  rrectPath(x2, d.x, d.y, d.w, d.h, BASE * 0.014);
+  x2.fillStyle = rgba(P.ink, P.mode === 'light' ? 0.05 : 0.05);
+  x2.fill();
+  x2.strokeStyle = rgba(P.accent, 0.25);
+  x2.lineWidth = 1.5;
+  x2.stroke();
+
+  x2.save();
+  rrectPath(x2, d.x, d.y, d.w, d.h, BASE * 0.014);
+  x2.clip();
+  const inX = d.x + d.w * 0.035, inW = d.w * 0.87;
+  x2.strokeStyle = rgba(P.ink, 0.13);
+  x2.lineWidth = 1;
+  x2.font = fontStr('body', clamp(BASE * 0.017, 10, 18), { w: 500 });
+  x2.letterSpacing = '0px';
+  for (let k = 0; k <= 4; k++) {
+    const gy = d.y + d.h * k / 4;
+    const gAlpha = eQuint(clamp((base - 0.2 - k * 0.07) / 0.5));
+    x2.globalAlpha = e * 0.6 * gAlpha;
+    x2.beginPath(); x2.moveTo(d.x, gy); x2.lineTo(d.x + d.w, gy); x2.stroke();
+    if (k === 0 || k === 4) {
+      const v = k === 0 ? d.hi : d.lo;
+      x2.globalAlpha = e * 0.8 * gAlpha;
+      x2.fillStyle = P.dim;
+      x2.fillText(fmtPrice(v, d.prefix), inX + inW + d.w * 0.012, gy + (k === 0 ? BASE * 0.022 : -BASE * 0.01));
+    }
+  }
+  x2.globalAlpha = e;
+
+  let headVal = d.series[0];
+  if (d.candles) {
+    const n = d.candles.length;
+    const upto = Math.max(1, Math.round(rp * n));
+    const cw = inW / n;
+    for (let i = 0; i < upto; i++) {
+      const c = d.candles[i];
+      const cx = inX + cw * (i + 0.5);
+      const up = c.c >= c.o;
+      const col = up ? P.accent : P.accent2;
+      x2.strokeStyle = col; x2.lineWidth = Math.max(1, cw * 0.12);
+      x2.beginPath(); x2.moveTo(cx, yFor(c.h)); x2.lineTo(cx, yFor(c.l)); x2.stroke();
+      x2.fillStyle = col;
+      const by1 = yFor(Math.max(c.o, c.c)), by2 = yFor(Math.min(c.o, c.c));
+      x2.fillRect(cx - cw * 0.32, by1, cw * 0.64, Math.max(1.5, by2 - by1));
+      headVal = c.c;
+    }
+  } else {
+    const n = d.series.length;
+    const headF = rp * (n - 1);
+    const headI = Math.floor(headF);
+    const frac = headF - headI;
+    headVal = lerp(d.series[headI], d.series[Math.min(n - 1, headI + 1)], frac);
+    const ptX = (i) => inX + inW * (i / (n - 1));
+    x2.beginPath();
+    x2.moveTo(ptX(0), yFor(d.series[0]));
+    for (let i = 1; i <= headI; i++) x2.lineTo(ptX(i), yFor(d.series[i]));
+    const hx = inX + inW * (headF / (n - 1)), hy = yFor(headVal);
+    x2.lineTo(hx, hy);
+    x2.strokeStyle = P.accent;
+    x2.lineWidth = Math.max(2, BASE * 0.0042);
+    x2.lineJoin = 'round'; x2.lineCap = 'round';
+    if (d.glow) { x2.shadowColor = P.accent; x2.shadowBlur = BASE * 0.012; }
+    x2.stroke();
+    x2.shadowBlur = 0;
+    x2.lineTo(hx, d.y + d.h); x2.lineTo(inX, d.y + d.h); x2.closePath();
+    const g = x2.createLinearGradient(0, d.y, 0, d.y + d.h);
+    g.addColorStop(0, rgba(P.accent, 0.20)); g.addColorStop(1, rgba(P.accent, 0));
+    x2.fillStyle = g; x2.fill();
+    const pulse = 1 + 0.35 * Math.sin(tL * 5);
+    x2.fillStyle = P.accent;
+    x2.beginPath(); x2.arc(hx, hy, Math.max(3, BASE * 0.006), 0, TAU); x2.fill();
+    x2.strokeStyle = rgba(P.accent, 0.4); x2.lineWidth = 2;
+    x2.beginPath(); x2.arc(hx, hy, Math.max(3, BASE * 0.006) * (1.8 * pulse), 0, TAU); x2.stroke();
+  }
+  x2.restore();
+
+  if (d.synthetic) {
+    const sp = clamp(BASE * 0.015, 9, 16);
+    x2.letterSpacing = (sp * 0.24) + 'px';
+    x2.font = fontStr('body', sp, { w: 600 });
+    x2.globalAlpha = e * 0.65;
+    x2.fillStyle = P.dim;
+    const txt = 'SIMULATED';
+    x2.fillText(txt, d.x + BASE * 0.02, d.y + BASE * 0.032);
+    x2.globalAlpha = e;
+  }
+
+  x2.letterSpacing = '0px';
+  x2.font = fontStr('display', d.pricePx);
+  const priceStr = fmtPrice(headVal, d.prefix);
+  const pw = x2.measureText(priceStr).width;
+  x2.fillStyle = P.ink;
+  x2.fillText(priceStr, W / 2 - pw / 2, d.priceY + d.pricePx * 0.85);
+
+  const pct = (headVal / d.series[0] - 1) * 100;
+  const up = pct >= 0;
+  const col = up ? P.accent : P.accent2;
+  const chipTxt = (up ? '▲ +' : '▼ −') + Math.abs(pct).toFixed(1) + '%';
+  x2.font = fontStr('body', d.chipPx, { w: 600 });
+  x2.letterSpacing = (d.chipPx * 0.06) + 'px';
+  const cw2 = x2.measureText(chipTxt).width;
+  const chipH = d.chipPx * 1.65, chipW = cw2 + d.chipPx * 1.5;
+  rrectPath(x2, W / 2 - chipW / 2, d.chipY, chipW, chipH, chipH / 2);
+  x2.fillStyle = rgba(col, 0.14);
+  x2.fill();
+  x2.fillStyle = col;
+  x2.fillText(chipTxt, W / 2 - cw2 / 2, d.chipY + chipH * 0.68);
 }
 
 function drawKenburns(x2, d, s, tL) {

@@ -21,6 +21,7 @@ KIND_FIELDS = {
     "list": {"req": ["items"], "opt": ["heading"]},
     "stat": {"req": ["value", "label"], "opt": ["prefix", "suffix"]},
     "image": {"req": ["src"], "opt": ["caption", "heading"]},
+    "chart": {"req": [], "opt": ["symbol", "label", "series", "candles", "prefix"]},
     "outro": {"req": [], "opt": ["text", "cta"]},
 }
 
@@ -58,6 +59,14 @@ def validate_deck(deck: dict) -> list[str]:
                 errors.append(f"{where} has {len(items)} items — 7 max fits on screen")
         if kind == "stat" and not isinstance(s.get("value"), (int, float)):
             errors.append(f"{where} value must be a number")
+        if kind == "chart":
+            series = s.get("series")
+            if series is not None:
+                if (not isinstance(series, list) or len(series) < 8
+                        or not all(isinstance(v, (int, float)) for v in series)):
+                    errors.append(f"{where} series must be a list of >=8 numbers (or omitted for a seeded replay)")
+            if "candles" in s and not isinstance(s["candles"], bool):
+                errors.append(f"{where} candles must be true/false")
     return errors
 
 

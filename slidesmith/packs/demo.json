@@ -16,7 +16,8 @@
     {"kind": "text", "heading": "Plays anywhere",
      "body": "It is one HTML file. A browser is the player. A recorder turns the same file into a social-ready video."},
     {"kind": "list", "heading": "Built for the feed",
-     "items": ["Portrait, square or landscape", "Safe margins for platform chrome", "Text drawn in-canvas, so it survives capture"]}
+     "items": ["Portrait, square or landscape", "Safe margins for platform chrome", "Text drawn in-canvas, so it survives capture"]},
+    {"kind": "chart", "label": "Even *market replays* are a slide kind — this one is simulated"}
   ],
   "stats": [
     {"kind": "stat", "value": 4294967296, "label": "possible seeds per theme"},

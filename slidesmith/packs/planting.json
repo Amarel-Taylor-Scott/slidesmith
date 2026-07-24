@@ -1,0 +1,30 @@
+{
+  "name": "planting",
+  "topic": "gardening & plant care",
+  "hooks": [
+    {"kind": "title", "text": "Why your plants keep *dying*", "kicker": "fix the basics"},
+    {"kind": "title", "text": "Grow more by doing *less*", "kicker": "gardening"},
+    {"kind": "title", "text": "Your soil is the whole game", "kicker": "plant better"}
+  ],
+  "items": [
+    {"kind": "text", "heading": "Water deep, not often",
+     "body": "Shallow daily sips grow *shallow roots*. Soak thoroughly, then let the top inch dry before you water again."},
+    {"kind": "text", "heading": "Feed the soil, not the plant",
+     "body": "Compost builds structure, microbes and slow nutrition — *healthy soil grows healthy plants* on autopilot."},
+    {"kind": "list", "heading": "Read the leaves",
+     "items": ["Yellow lower leaves — usually *overwatering*", "Crispy brown edges — dry air or salt buildup", "Pale all over — hungry for nitrogen", "Leggy stems — reaching for light"]},
+    {"kind": "list", "heading": "Beginner-proof plants",
+     "items": ["Pothos — thrives on neglect", "Snake plant — water monthly", "Cherry tomatoes — sun plus consistency", "Mint — contain it or it conquers"]},
+    {"kind": "text", "heading": "Right plant, right place",
+     "body": "Match the plant to the *light you actually have*, not the light you wish you had. South windows blaze; north windows whisper."},
+    {"kind": "quote", "text": "To plant a garden is to believe in tomorrow.",
+     "attribution": "attributed to Audrey Hepburn"}
+  ],
+  "stats": [
+    {"kind": "stat", "value": 6, "suffix": "h", "label": "of direct sun most vegetables need to fruit well"}
+  ],
+  "outros": [
+    {"kind": "outro", "text": "grow something", "cta": "follow for weekly plant care"},
+    {"kind": "outro", "cta": "save this for planting season"}
+  ]
+}

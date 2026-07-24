@@ -49,6 +49,8 @@ def slide_duration(slide: dict) -> float:
         return 3.8
     if kind == "image":
         return 4.2 + 0.15 * word_count(slide.get("caption", ""))
+    if kind == "chart":
+        return max(4.6, min(7.5, 5.4 + 0.14 * word_count(slide.get("label", ""))))
     if kind == "outro":
         return 3.6
     return 4.0

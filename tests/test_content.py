@@ -11,6 +11,7 @@ GOOD = {
         {"kind": "list", "items": ["a", "b"]},
         {"kind": "quote", "text": "Q", "attribution": "A"},
         {"kind": "stat", "value": 42, "suffix": "%", "label": "L"},
+        {"kind": "chart", "symbol": "SIM", "label": "replay"},
         {"kind": "outro", "cta": "follow"},
     ],
 }
@@ -29,6 +30,17 @@ def test_bad_decks_are_caught():
     assert validate_deck({"title": "x", "slides": [{"kind": "stat", "value": "9", "label": "l"}]})
     assert validate_deck({"title": "", "slides": [{"kind": "outro"}]})
     assert validate_deck({"title": "x", "slides": []})
+
+
+def test_chart_slide_validation():
+    ok = {"title": "x", "slides": [
+        {"kind": "chart"},
+        {"kind": "chart", "series": [1, 2, 3, 4, 5, 6, 7, 8.5], "symbol": "SPY", "candles": True},
+    ]}
+    assert validate_deck(ok) == []
+    assert validate_deck({"title": "x", "slides": [{"kind": "chart", "series": [1, 2, 3]}]})
+    assert validate_deck({"title": "x", "slides": [{"kind": "chart", "series": ["a"] * 9}]})
+    assert validate_deck({"title": "x", "slides": [{"kind": "chart", "candles": "yes"}]})
 
 
 def test_builtin_packs_load_and_assemble():
