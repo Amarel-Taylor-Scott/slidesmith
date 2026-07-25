@@ -207,5 +207,6 @@ contract, so any of these repos' recorders can drive any other's output:
 - [`kinetype`](../kinetype) — kinetic-typography reels — one line per beat, full-screen motion type
 - [`datareel`](../datareel) — animated data stories — bar races, line draws, hero counters, leaderboards
 - [`quizreel`](../quizreel) — quiz/trivia shorts — question → countdown ring → reveal → score CTA
+- [`physicsreel`](../physicsreel) — physics simulations: chaotic pendulums, orbits, springs, waves
 
 MIT — see [LICENSE](LICENSE).
