@@ -1,0 +1,17 @@
+{"from": "github:Amarel-Taylor-Scott/slidesmith/README.md#bundled-packs-20-niches", "to": "github:Amarel-Taylor-Scott/slidesmith", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/slidesmith/README.md#design-notes", "to": "github:Amarel-Taylor-Scott/slidesmith", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/slidesmith/README.md#recording", "to": "github:Amarel-Taylor-Scott/slidesmith", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/slidesmith/README.md#sibling-frameworks", "to": "github:Amarel-Taylor-Scott/slidesmith", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/slidesmith/README.md#the-scene-contract", "to": "github:Amarel-Taylor-Scott/slidesmith", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/slidesmith/README.md#the-thirteen-themes", "to": "github:Amarel-Taylor-Scott/slidesmith", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/slidesmith/README.md#your-own-content", "to": "github:Amarel-Taylor-Scott/slidesmith", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/slidesmith/slidesmith", "to": "github:Amarel-Taylor-Scott/slidesmith", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/slidesmith/slidesmith/__init__.py", "to": "github:Amarel-Taylor-Scott/slidesmith", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/slidesmith/slidesmith/content.py", "to": "github:Amarel-Taylor-Scott/slidesmith", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/slidesmith/slidesmith/palette.py", "to": "github:Amarel-Taylor-Scott/slidesmith", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/slidesmith/slidesmith/prng.py", "to": "github:Amarel-Taylor-Scott/slidesmith", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/slidesmith/slidesmith/record.py", "to": "github:Amarel-Taylor-Scott/slidesmith", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/slidesmith/slidesmith/render.py", "to": "github:Amarel-Taylor-Scott/slidesmith", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/slidesmith/slidesmith/spec.py", "to": "github:Amarel-Taylor-Scott/slidesmith", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/slidesmith/slidesmith/themes.py", "to": "github:Amarel-Taylor-Scott/slidesmith", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}
+{"from": "github:Amarel-Taylor-Scott/slidesmith/tests", "to": "github:Amarel-Taylor-Scott/slidesmith", "kind": "belongs_to", "strength": 100, "how": "its place in the repository"}

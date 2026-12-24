@@ -1,0 +1,32 @@
+# slidesmith
+
+> Seeded slideshow decks → HTML → MP4: 13 themes, 20 packs, deterministic. Seeded generative slideshow decks, self-contained HTML in the browser, social-ready MP4 out of the recorder.
+
+## Start here
+
+- [README](https://github.com/Amarel-Taylor-Scott/slidesmith/blob/main/README.md): what it is and how to use it
+
+## On the front page
+
+- [Your own content](https://github.com/Amarel-Taylor-Scott/slidesmith/blob/main/README.md#your-own-content): A deck is a small JSON file; slide kinds: title, text, quote, list, stat, image, chart, meme, headline, outro.
+- [The thirteen themes](https://github.com/Amarel-Taylor-Scott/slidesmith/blob/main/README.md#the-thirteen-themes): A theme fixes the family; the seed picks everything inside it, palette (with a hard WCAG-contrast floor for text), fonts, background parameters, transition sequence, motion
+- [Bundled packs (20 niches)](https://github.com/Amarel-Taylor-Scott/slidesmith/blob/main/README.md#bundled-packs-20-niches): ai_tips, luxe_prompting (branded), quotes, stock_trading (with chart replays; outros carry "education · not financial advice"), planting, study (exam/SAT prep), language, sleep,
+- [Recording](https://github.com/Amarel-Taylor-Scott/slidesmith/blob/main/README.md#recording): Sizes: portrait (default, 1080×1920), square, landscape, or any WxH. QA stills: --shots "1.5,8,20". Extra scene params pass through --params, e.g.
+- [The scene contract](https://github.com/Amarel-Taylor-Scott/slidesmith/blob/main/README.md#the-scene-contract): Every generated HTML honors the web_animation recorder contract, so external harnesses can drive decks too:
+- [Design notes](https://github.com/Amarel-Taylor-Scott/slidesmith/blob/main/README.md#design-notes): Canvas-first: DOM overlays never appear in canvas captures, so everything (text, badges, brand, grain, vignette) is drawn on the canvas; Legibility is enforced: every seeded
+
+## Parts
+
+- [slidesmith/__init__.py](https://github.com/Amarel-Taylor-Scott/slidesmith/blob/main/slidesmith/__init__.py): slidesmith, seeded generative slideshow decks: HTML in the browser, MP4 for social. File slidesmith/__init__.py.
+- [content.py](https://github.com/Amarel-Taylor-Scott/slidesmith/blob/main/slidesmith/content.py): Content model: decks, validation, packs, and seeded auto-assembly. File slidesmith/content.py.
+- [palette.py](https://github.com/Amarel-Taylor-Scott/slidesmith/blob/main/slidesmith/palette.py): Seeded palette recipes with a hard legibility guarantee. File slidesmith/palette.py.
+- [prng.py](https://github.com/Amarel-Taylor-Scott/slidesmith/blob/main/slidesmith/prng.py): Deterministic PRNG, mulberry32, bit-identical to the JS engine's stream. File slidesmith/prng.py.
+- [record.py](https://github.com/Amarel-Taylor-Scott/slidesmith/blob/main/slidesmith/record.py): Record a slidesmith deck (or any contract-honoring scene) to social-ready MP4. File slidesmith/record.py.
+- [render.py](https://github.com/Amarel-Taylor-Scott/slidesmith/blob/main/slidesmith/render.py): Spec → one self-contained HTML file. File slidesmith/render.py.
+- [spec.py](https://github.com/Amarel-Taylor-Scott/slidesmith/blob/main/slidesmith/spec.py): Deck + seed + theme → the full deterministic spec the JS engine renders. File slidesmith/spec.py.
+- [themes.py](https://github.com/Amarel-Taylor-Scott/slidesmith/blob/main/slidesmith/themes.py): The visual engines. A theme fixes the family (background field, type, allowed transitions, music moods); the seed picks everything inside it, so one theme still never produces the
+
+## As data
+
+- [graph/items.jsonl](https://github.com/Amarel-Taylor-Scott/slidesmith/blob/main/graph/items.jsonl): everything above, one JSON object a line
+- [graph/connections.jsonl](https://github.com/Amarel-Taylor-Scott/slidesmith/blob/main/graph/connections.jsonl): what belongs to what
